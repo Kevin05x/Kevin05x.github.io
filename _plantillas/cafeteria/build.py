@@ -10,6 +10,7 @@ here = pathlib.Path(__file__).parent
 base = (here.parent / "hotel" / "plantilla.html").read_text(encoding="utf-8")
 head = base[: base.index("</style>")]
 html = head + (here / "parte.css").read_text(encoding="utf-8") + "</style>" + (here / "cuerpo.html").read_text(encoding="utf-8")
+html = html.replace("/*__ARTE__*/", (here / "arte.js").read_text(encoding="utf-8"))
 html = html.replace("/*__CONFIG__*/", json.dumps(CFG, ensure_ascii=False))
 html = html.replace("{{TITULO}}", f"Boceto {CFG['nombre']} {CFG['ciudad']}")
 html = html.replace("{{BANNER}}", CFG["banner"])

@@ -22,9 +22,11 @@
     <p class="lead" id="lead1"></p>
     <div class="cta"><a class="btn" href="#carta1">Pedir para llevar</a><a class="btn ghost" href="#mesa1">Reservar mesa</a></div>
     <div class="score"><b id="gn1"></b><span><span class="s">★★★★☆</span><br><span id="gt1"></span></span></div>
+    <div class="stage" id="stage1"></div>
   </div>
   <div class="finder" id="finder1"></div>
 </div></div>
+<div id="marq1" aria-hidden="true"></div>
 <div class="wrap stats" id="stats1"></div>
 <div id="shared1"></div>
 </main>
@@ -42,12 +44,14 @@
     <h1 id="h2t"></h1>
     <p id="lead2"></p>
   </section>
+  <div class="stage night" id="stage2"></div>
   <div class="panel" style="margin-bottom:1.4rem">
     <div class="wheelwrap">
       <svg class="wheel" id="wheel" viewBox="0 0 300 300" role="group" aria-label="Rueda de sabores"></svg>
       <div class="finder" style="background:transparent;border:0;box-shadow:none;padding:0" id="finder2"></div>
     </div>
   </div>
+  <div id="marq2" aria-hidden="true"></div>
   <div class="stats" id="stats2"></div>
 </div>
 <div id="shared2"></div>
@@ -92,6 +96,7 @@ var CONFIG=/*__CONFIG__*/;
   };
   function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[n]||ICON.img)+'</svg>'}
 
+/*__ARTE__*/
   /* ----- Tema, textos y logo ----- */
   function applyTema(v){
     var all=Object.keys((C.tema||{}).v1||{}).concat(Object.keys((C.tema||{}).v2||{}));
@@ -109,6 +114,9 @@ var CONFIG=/*__CONFIG__*/;
   $("#h2t").innerHTML=C.titular2;$("#lead2").textContent=C.lead2;
   var statsH=C.stats.map(function(s){return '<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join("");
   $("#stats1").innerHTML=statsH;$("#stats2").innerHTML=statsH;
+  $("#stage1").innerHTML=stageSVG(false)+'<span class="cap">Ilustración referencial · aquí irá su foto</span>';
+  $("#stage2").innerHTML=stageSVG(true)+'<span class="cap">Ilustración referencial · aquí irá su foto</span>';
+  $("#marq1").innerHTML=marq();$("#marq2").innerHTML=marq();
   $$("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"));a.target="_blank";a.rel="noopener"});
 
   var curView="1";
@@ -117,7 +125,7 @@ var CONFIG=/*__CONFIG__*/;
     $("#v1").hidden=(v!=="1");$("#v2").hidden=(v!=="2");
     $$(".vsel button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v?"true":"false")});
     if(history.replaceState)history.replaceState(null,"",v==="2"?"#vista2":"#vista1");
-    window.scrollTo(0,0);
+    window.scrollTo(0,0);setTimeout(rescue,250);
   }
   $$(".vsel button").forEach(function(b){b.addEventListener("click",function(){setView(b.dataset.v)})});
 
@@ -199,7 +207,7 @@ var CONFIG=/*__CONFIG__*/;
     var cat=C.carta[CATSEL[p]];
     $$("#tb"+p+" button").forEach(function(b,i){b.setAttribute("aria-pressed",i===CATSEL[p]?"true":"false")});
     $("#it"+p).innerHTML=cat.items.map(function(i){var q=CART[i.id]||0;
-      return '<div class="it"><div class="tx"><b>'+esc(i.n)+(i.real?' <span class="ok">dato público</span>':'')+'</b><small>'+esc(i.d)+'</small>'+(i.tags?'<div style="margin-top:.3rem">'+i.tags.s.map(function(s){return '<span class="tg">'+s+'</span>'}).join("")+'</div>':'')+'</div><div class="p">'+soles(i.p)+'</div><div class="qty">'+(q?'<button type="button" data-m="'+i.id+'" aria-label="Quitar uno">−</button><span>'+q+'</span><button type="button" data-a="'+i.id+'" aria-label="Agregar uno">+</button>':'<button type="button" class="add" data-a="'+i.id+'">Agregar</button>')+'</div></div>'}).join("");
+      return '<div class="it">'+thumb(CATSEL[p],i.id)+'<div class="tx"><b>'+esc(i.n)+(i.real?' <span class="ok">dato público</span>':'')+'</b><small>'+esc(i.d)+'</small>'+(i.tags?'<div style="margin-top:.3rem">'+i.tags.s.map(function(s){return '<span class="tg">'+s+'</span>'}).join("")+'</div>':'')+'</div><div class="p">'+soles(i.p)+'</div><div class="qty">'+(q?'<button type="button" data-m="'+i.id+'" aria-label="Quitar uno">−</button><span>'+q+'</span><button type="button" data-a="'+i.id+'" aria-label="Agregar uno">+</button>':'<button type="button" class="add" data-a="'+i.id+'">Agregar</button>')+'</div></div>'}).join("");
     $$("[data-a]",$("#it"+p)).forEach(function(b){b.addEventListener("click",function(){add(b.dataset.a)})});
     $$("[data-m]",$("#it"+p)).forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.m;CART[k]=(CART[k]||0)-1;if(CART[k]<=0)delete CART[k];refresh()})});
   }
@@ -240,7 +248,7 @@ var CONFIG=/*__CONFIG__*/;
     // galería
     var cats=["Todas"];C.galeria.forEach(function(g){if(cats.indexOf(g.c)<0)cats.push(g.c)});
     var f=$("#gf"+p),gl=$("#gl"+p);
-    function dg(c){gl.innerHTML=C.galeria.filter(function(x){return c==="Todas"||x.c===c}).map(function(x){return '<figure class="tile" style="margin:0">'+(x.src?'<img src="'+x.src+'" alt="'+esc(x.t)+'" loading="lazy">':ic(x.ic||"img"))+'<figcaption>'+esc(x.t)+(x.src?'':' · foto del local aquí')+'</figcaption></figure>'}).join("");$$("button",f).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false")})}
+    function dg(c){gl.innerHTML=C.galeria.filter(function(x){return c==="Todas"||x.c===c}).map(function(x){return '<figure class="tile" style="margin:0">'+(x.src?'<img src="'+x.src+'" alt="'+esc(x.t)+'" loading="lazy">':scene(x.ic))+'<figcaption>'+esc(x.t)+(x.src?'':' · ilustración, aquí va su foto')+'</figcaption></figure>'}).join("");$$("button",f).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false")})}
     cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.dataset.c=c;b.textContent=c;b.addEventListener("click",function(){dg(c)});f.appendChild(b)});dg("Todas");
     // mesa
     var fd=$("#mfd"+p);fd.min=iso(HOY);fd.value=iso(addDays(HOY,1));
@@ -252,8 +260,10 @@ var CONFIG=/*__CONFIG__*/;
     $$("[data-wa]",$("#shared"+p)).forEach(function(a){a.href=wa(a.getAttribute("data-wa"));a.target="_blank";a.rel="noopener"});
   }
   shared("1");shared("2");
+  $$("section.sec.alt,section.band").forEach(function(s){s.insertAdjacentHTML("afterbegin",edgeSVG())});
   refresh();drawResult();
   setView(location.hash==="#vista2"?"2":"1");
+  reveal();pour();
 })();
 </script>
 </body></html>
