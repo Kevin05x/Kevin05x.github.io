@@ -1,7 +1,9 @@
 (function(){
 "use strict";
+var NEG=/*NEG*/;
+
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var CLAVE="pfit-demo-v2",DIA=864e5;
+var CLAVE=NEG.clave,DIA=864e5;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function hoy(){return iso(new Date())}
@@ -124,7 +126,7 @@ V.ajustes=function(){return cab("Ajustes","Sus precios, su lista de socios y la 
 /* ---------- ventanas ---------- */
 function mensaje(a){var d=resta(a),p=plan(a.plan);
  var que=d<0?"venció el "+corta(a.vence):d===0?"vence hoy":"vence el "+corta(a.vence);
- return"Hola "+a.n.split(" ")[0]+", le saluda Personal Fitness Gimnasio.\nSu plan de "+p.nombre.toLowerCase()+" "+que+". Para renovar son "+soles(p.precio)+".\nPuede pagar por Yape o en efectivo en el gimnasio. Si ya pagó, envíenos la captura. Gracias."}
+ return"Hola "+a.n.split(" ")[0]+", le saluda "+NEG.largo+".\nSu plan de "+p.nombre.toLowerCase()+" "+que+". Para renovar son "+soles(p.precio)+".\nPuede pagar por Yape o en efectivo en el gimnasio. Si ya pagó, envíenos la captura. Gracias."}
 function avisoModal(id,cola){var a=socio(id),m=mensaje(a);
  abrir('<h2>Recordatorio de pago</h2><p class="sub">'+esc(a.n)+', cel. '+a.tel+(cola?'. Socio '+(cola.i+1)+' de '+cola.l.length:"")+'</p><div class="mensaje">'+esc(m)+'</div><div class="pies"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(m)+'" data-enviado="'+a.id+'">Abrir en WhatsApp</a><button class="btn" type="button" data-cobrar="'+a.id+'">Registrar pago</button>'+(cola?'<button class="btn" type="button" data-a="siguiente">'+(cola.i+1<cola.l.length?"Siguiente":"Terminar")+'</button>':"")+'</div><p class="ayuda">Aquí los celulares están ocultos, por eso WhatsApp le pide elegir el contacto. En su sistema se abre directo el chat del socio.</p>')}
 function ficha(id){var a=socio(id),pg=S.pagos.filter(function(p){return p.s===id}).slice().reverse(),as=S.asist.filter(function(p){return p.s===id}).slice().reverse();
@@ -140,9 +142,9 @@ function pagoModal(){var a=socio(PG.id),h=nuevaFecha(a,PG.plan);
  abrir('<h2>Registrar pago</h2><p class="sub">'+esc(a.n)+'</p><p class="f">Plan</p><div class="opc">'+S.planes.map(function(p){return'<button type="button" data-pplan="'+p.id+'" aria-pressed="'+(PG.plan===p.id)+'">'+p.nombre+'<small>'+soles(p.precio)+'</small></button>'}).join("")+'</div><p class="f">Pagó con</p><div class="opc">'+["Yape","Efectivo"].map(function(m){return'<button type="button" data-m="'+m+'" data-pm="1" aria-pressed="'+(PG.m===m)+'">'+m+'</button>'}).join("")+'</div><p style="margin-top:14px">Quedará pagado hasta el <b>'+corta(h)+' '+h.slice(0,4)+'</b>.</p><div class="pies"><button class="btn p g" type="button" data-a="pagar">Registrar '+soles(plan(PG.plan).precio)+'</button></div>')}
 function pagar(){var a=socio(PG.id),p=plan(PG.plan);a.vence=nuevaFecha(a,p.id);a.plan=p.id;delete S.avisos[a.id];
  var pago={f:hoy(),h:hora(),s:a.id,plan:p.id,monto:p.precio,m:PG.m,hasta:a.vence};S.pagos.push(pago);guardar();pintar();
- var n="PF-"+("0000"+S.pagos.length).slice(-5),hasta=corta(a.vence)+" "+a.vence.slice(0,4);
- var txt="Personal Fitness Gimnasio\nConstancia "+n+"\nSocio: "+a.n+"\nPlan: "+p.nombre+"\nPagó: "+soles(p.precio)+" ("+pago.m+")\nVigente hasta: "+hasta+"\nGracias.";
- abrir('<h2>Pago registrado</h2><div class="recibo"><b>Personal Fitness Gimnasio</b><br>Jr. Miguelina Ruiz 178, Moyobamba<dl><dt>Constancia</dt><dd>'+n+'</dd><dt>Socio</dt><dd>'+esc(a.n)+'</dd><dt>Plan</dt><dd>'+p.nombre+'</dd><dt>Pagó con</dt><dd>'+pago.m+'</dd><dt>Monto</dt><dd>'+soles(p.precio)+'</dd><dt>Vigente hasta</dt><dd>'+hasta+'</dd></dl></div><div class="pies"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar por WhatsApp</a>'+(COLA?'<button class="btn" type="button" data-a="siguiente">Seguir cobrando</button>':'<button class="btn" type="button" data-a="cerrar">Cerrar</button>')+'</div><p class="ayuda">Es una constancia interna, no reemplaza la boleta.</p>')}
+ var n=NEG.prefijo+"-"+("0000"+S.pagos.length).slice(-5),hasta=corta(a.vence)+" "+a.vence.slice(0,4);
+ var txt=NEG.largo+"\nConstancia "+n+"\nSocio: "+a.n+"\nPlan: "+p.nombre+"\nPagó: "+soles(p.precio)+" ("+pago.m+")\nVigente hasta: "+hasta+"\nGracias.";
+ abrir('<h2>Pago registrado</h2><div class="recibo"><b>'+NEG.largo+'</b><br>'+NEG.direccion+'<dl><dt>Constancia</dt><dd>'+n+'</dd><dt>Socio</dt><dd>'+esc(a.n)+'</dd><dt>Plan</dt><dd>'+p.nombre+'</dd><dt>Pagó con</dt><dd>'+pago.m+'</dd><dt>Monto</dt><dd>'+soles(p.precio)+'</dd><dt>Vigente hasta</dt><dd>'+hasta+'</dd></dl></div><div class="pies"><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar por WhatsApp</a>'+(COLA?'<button class="btn" type="button" data-a="siguiente">Seguir cobrando</button>':'<button class="btn" type="button" data-a="cerrar">Cerrar</button>')+'</div><p class="ayuda">Es una constancia interna, no reemplaza la boleta.</p>')}
 function importar(){abrir('<h2>Importar desde Excel</h2><p class="sub">Columnas en este orden: Nombre, Celular, Plan, Pagado hasta.</p><label class="f">Pegue aquí sus celdas<textarea id="xls"></textarea></label><div class="pies"><button class="btn p" type="button" data-a="procesar">Importar</button><button class="btn" type="button" data-a="ejemplo">Pegar un ejemplo</button></div><p id="xmsg" role="status" class="ayuda">Fechas como 15/12/2026. Planes: quincena, mes o 3 meses.</p>',true)}
 function leerFecha(s){var m=/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/.exec(s.trim());if(m){var y=+m[3];if(y<100)y+=2000;var d=new Date(y,+m[2]-1,+m[1]);return d.getDate()===+m[1]&&d.getMonth()===+m[2]-1?iso(d):""}return/^\d{4}-\d{2}-\d{2}$/.test(s.trim())?s.trim():""}
 function procesar(){var n=0,mal=0;$("#xls").value.split(/\r?\n/).forEach(function(l){if(!l.trim())return;var c=l.split(/\t|;|,/).map(function(x){return x.trim()});if(/^nombre$/i.test(c[0]))return;var f=leerFecha(c[3]||"");if(!c[0]||!f){mal++;return}var p=norm(c[2]||"");var pl=p.indexOf("quin")>-1||p==="15 dias"?"q":p.indexOf("3")>-1||p.indexOf("tri")>-1?"t":"m";S.socios.push({id:"s"+Date.now()+"-"+n,n:c[0].slice(0,60),doc:"IMP"+(n+1),tel:(c[1]||"").slice(0,20),plan:pl,vence:f,alta:hoy()});n++});

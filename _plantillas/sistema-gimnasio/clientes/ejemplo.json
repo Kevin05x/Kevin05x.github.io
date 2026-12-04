@@ -1,0 +1,11 @@
+{
+ "titulo": "Sistema para gimnasio · demostración de Kuntek",
+ "nota": "Demostración de Kuntek. El gimnasio, los socios, precios, pagos y ventas son datos de ejemplo. <a style=\"color:inherit;font-weight:600\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/51945906676?text=Hola%20Kevin%2C%20vi%20la%20demostraci%C3%B3n%20del%20sistema%20para%20gimnasio.\">Quiero uno para mi gimnasio</a>",
+ "nombre": "Gimnasio Modelo",
+ "ciudad": "Datos de ejemplo",
+ "largo": "Gimnasio Modelo",
+ "direccion": "Jr. de ejemplo 123",
+ "prefijo": "GM",
+ "clave": "ejemplo-gimnasio",
+ "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxZDRlODkiLz48cGF0aCBkPSJNMTQgMjR2MTZNMjAgMTl2MjZNNDQgMTl2MjZNNTAgMjR2MTZNMjAgMzJoMjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
+}

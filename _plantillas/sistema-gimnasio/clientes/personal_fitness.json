@@ -1,0 +1,11 @@
+{
+ "titulo": "Boceto Personal Fitness Gimnasio Moyobamba",
+ "nota": "Boceto de propuesta preparado por Kevin Huamán para Personal Fitness Gimnasio. Socios, precios, pagos y ventas son datos de ejemplo.",
+ "nombre": "Personal Fitness",
+ "ciudad": "Moyobamba",
+ "largo": "Personal Fitness Gimnasio",
+ "direccion": "Jr. Miguelina Ruiz 178, Moyobamba",
+ "prefijo": "PF",
+ "clave": "pfit-demo-v2",
+ "logo": "logo.webp"
+}

@@ -1,0 +1,340 @@
+{
+ "titulo": "Boceto Hotel Robin Chota",
+ "nota": "Boceto de propuesta preparado por Kevin Huamán para Hotel Robin · Los precios y los tipos de habitación son de ejemplo",
+ "nombre": "Hotel Robin",
+ "lugar": "Chota, Cajamarca",
+ "ciudad": "Chota",
+ "dir": "Jr. 30 de Agosto 413",
+ "wa": "51976997603",
+ "tel": "976 997 603",
+ "horario": "Recepción las 24 horas",
+ "aviso": "Boceto de propuesta, no es el sitio oficial. El formulario no guarda datos: solo prepara un mensaje de WhatsApp.",
+ "saludo": "Hola, Hotel Robin.",
+ "ref": "Foto referencial",
+ "creditoFotos": "Fotos referenciales publicadas en la ficha del hotel.",
+ "mapa": "https://www.google.com/maps/search/?api=1&query=Hotel+ROBIN+Chota&query_place_id=ChIJwRiQPDyfs5ER0D81njvblzo",
+ "logo": "logo.webp",
+ "fotos": {
+  "fachada": [
+   "fachada.webp",
+   "Edificio del Hotel Robin al atardecer"
+  ],
+  "letrero": [
+   "letrero.webp",
+   "Fachada con el letrero del Hotel Robin"
+  ],
+  "doble": [
+   "doble.webp",
+   "Habitación con dos camas, escritorio y cortinas"
+  ],
+  "doble2": [
+   "doble2.webp",
+   "Habitación con dos camas y cabeceras de madera"
+  ],
+  "simple": [
+   "simple.webp",
+   "Habitación con una cama y ropero de madera"
+  ],
+  "matri": [
+   "matri.webp",
+   "Habitación con cama de dos plazas, velador y mesa"
+  ],
+  "tv": [
+   "tv.webp",
+   "Habitación con televisor en la pared"
+  ]
+ },
+ "lema": "Habitaciones en el centro de Chota, a una cuadra de la Plaza de Armas.",
+ "diapos": [
+  [
+   "fachada",
+   "Nuestro edificio al atardecer"
+  ],
+  [
+   "doble",
+   "Habitación doble"
+  ],
+  [
+   "matri",
+   "Habitación matrimonial"
+  ],
+  [
+   "doble2",
+   "Habitación doble"
+  ]
+ ],
+ "intro": {
+  "titulo": "Llegue, deje la maleta y descanse en el centro de Chota",
+  "texto": "Hotel Robin recibe a quienes vienen por trabajo, trámites, estudios o visita familiar. Está en Jr. 30 de Agosto 413, con atención a toda hora.",
+  "datos": [
+   [
+    "Ubicación",
+    "A una cuadra de la plaza"
+   ],
+   [
+    "Recepción",
+    "Las 24 horas"
+   ],
+   [
+    "En la habitación",
+    "Cable, internet y agua caliente"
+   ],
+   [
+    "Reseñas en Google",
+    "4,0 de 5"
+   ]
+  ],
+  "foto": "letrero"
+ },
+ "habitaciones": {
+  "s": {
+   "n": "Simple",
+   "p": 40,
+   "pax": 1,
+   "f": [
+    "simple",
+    "tv"
+   ],
+   "t": "Para quien viaja solo por trabajo o trámites.",
+   "d": "Una cama, ropero de madera y lo necesario para descansar después del viaje.",
+   "l": [
+    "Una cama",
+    "Ropero de madera",
+    "Televisión por cable",
+    "Agua caliente",
+    "Internet"
+   ]
+  },
+  "m": {
+   "n": "Matrimonial",
+   "p": 55,
+   "pax": 2,
+   "f": [
+    "matri"
+   ],
+   "t": "Cama de dos plazas y mesa para sus cosas.",
+   "d": "Para dos personas, con velador, espejo, televisor y una mesa amplia.",
+   "l": [
+    "Cama de dos plazas",
+    "Velador, espejo y mesa",
+    "Televisión por cable",
+    "Agua caliente",
+    "Internet"
+   ]
+  },
+  "d": {
+   "n": "Doble",
+   "p": 70,
+   "pax": 2,
+   "f": [
+    "doble",
+    "doble2"
+   ],
+   "t": "Dos camas para compañeros de viaje o familia.",
+   "d": "Dos camas separadas, velador, escritorio con silla y cortinas en la ventana.",
+   "l": [
+    "Dos camas",
+    "Escritorio con silla",
+    "Televisión por cable",
+    "Agua caliente",
+    "Internet"
+   ]
+  }
+ },
+ "habIntro": "Fotografías del hotel. Los tipos y precios son de ejemplo hasta que el hotel los confirme.",
+ "visita": {
+  "d": {
+   "img": "doble",
+   "n": "Habitación doble",
+   "p": [
+    [
+     "Dos camas",
+     50,
+     60,
+     "Separadas, cada una con su propio juego de cama."
+    ],
+    [
+     "Velador",
+     18,
+     57,
+     "Entre las camas, para el celular y lo que quiera tener a la mano."
+    ],
+    [
+     "Escritorio",
+     85,
+     54,
+     "Mesa y silla para revisar documentos o usar la laptop."
+    ],
+    [
+     "Cortinas",
+     63,
+     28,
+     "Cubren toda la ventana, para regular la luz al dormir."
+    ],
+    [
+     "Toalla lista",
+     46,
+     71,
+     "Toalla y útiles sobre la cama, como se ve en la foto."
+    ]
+   ]
+  },
+  "m": {
+   "img": "matri",
+   "n": "Habitación matrimonial",
+   "p": [
+    [
+     "Cama de dos plazas",
+     46,
+     43,
+     "Con cabecera de madera."
+    ],
+    [
+     "Mesa amplia",
+     72,
+     80,
+     "Para sus papeles, la comida o la maleta."
+    ],
+    [
+     "Velador",
+     25,
+     59,
+     "Con cajón y puertas para guardar cosas."
+    ],
+    [
+     "Espejo",
+     25,
+     27,
+     "En el reflejo se ve el televisor de la habitación."
+    ]
+   ]
+  }
+ },
+ "servicios": [
+  [
+   "agua",
+   "Agua caliente",
+   "Para la ducha después del viaje."
+  ],
+  [
+   "tv",
+   "Televisión por cable",
+   "En las habitaciones."
+  ],
+  [
+   "net",
+   "Internet",
+   "Para trabajar o comunicarse con casa."
+  ],
+  [
+   "reloj",
+   "Recepción las 24 horas",
+   "Llegue de noche o salga temprano."
+  ],
+  [
+   "salida",
+   "Salida a las 12:00 m.",
+   "Hora de salida publicada en Google."
+  ],
+  [
+   "auto",
+   "Cochera",
+   "Con costo aparte. Consulte disponibilidad."
+  ]
+ ],
+ "llegada": {
+  "foto": "fachada",
+  "titulo": "¿Su bus llega de noche?",
+  "texto": "La recepción atiende las 24 horas. Avise a qué hora calcula llegar para que lo esperen.",
+  "mensaje": "Voy a llegar de noche a Chota, calculo llegar a las "
+ },
+ "resenas": {
+  "titulo": "Lo que dicen los huéspedes",
+  "nota": "4,0",
+  "estrellas": "★★★★☆",
+  "texto": "Promedio de 31 reseñas en Google.",
+  "lista": [
+   [
+    5,
+    "Limpio, a 1 una cdra de la plaza, precio Excelente",
+    "coco Puente"
+   ],
+   [
+    5,
+    "Muy buena atención, recomendado.",
+    "Yudith Diaz Villalobos"
+   ],
+   [
+    4,
+    "La habitación tiene todos los servicios y el precio es muy cómodo",
+    "Andree Cubas Paucar"
+   ],
+   [
+    5,
+    "Es un buen hotel da muy buen servicio buena ubicación",
+    "Sergio Diaz ruiz"
+   ]
+  ]
+ },
+ "ubicacion": {
+  "titulo": "A una cuadra de la Plaza de Armas",
+  "texto": "En pleno centro de Chota, para hacer sus trámites y compras a pie.",
+  "atencion": "Las 24 horas",
+  "cerca": [
+   [
+    "Plaza de Armas e iglesia matriz",
+    "1 cuadra"
+   ],
+   [
+    "Complejo cultural Akunta y parque El Maestro",
+    "A pocas cuadras"
+   ],
+   [
+    "Plaza de toros El Vizcaíno",
+    "En la ciudad"
+   ],
+   [
+    "Grutas de Negropampa",
+    "Unos 19 km"
+   ]
+  ],
+  "nota": "Distancias referenciales. Confirme horarios antes de ir."
+ },
+ "hotelSub": "En el centro de Chota, con recepción a toda hora.",
+ "faq": [
+  [
+   "¿Puedo llegar de madrugada?",
+   "La atención es las 24 horas. Avise su hora aproximada para que lo esperen."
+  ],
+  [
+   "¿A qué hora debo dejar la habitación?",
+   "La salida publicada en Google es a las 12:00 m."
+  ],
+  [
+   "¿Tienen cochera?",
+   "Con costo aparte. Consulte antes la disponibilidad."
+  ],
+  [
+   "¿Hay agua caliente e internet?",
+   "Sí, el hotel publica agua caliente, televisión por cable e internet."
+  ],
+  [
+   "¿Cómo confirmo mi reserva?",
+   "El hotel responde por WhatsApp con la disponibilidad y el precio."
+  ]
+ ],
+ "galeria": [
+  "fachada",
+  "doble",
+  "doble2",
+  "letrero",
+  "matri",
+  "tv",
+  "simple"
+ ],
+ "formas": {
+  "fachada": "an",
+  "letrero": "al",
+  "tv": "al"
+ }
+}

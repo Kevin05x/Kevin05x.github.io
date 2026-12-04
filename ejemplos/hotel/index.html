@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Hotel Mirasierra · Web de hotel (ejemplo de Kuntek)</title>
+<meta name="theme-color" content="#1b1d2e">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiMxZjRhNDMiLz48cGF0aCBkPSJNMTAgNDJsMTQtMTggOCAxMCA4LTE0IDE0IDIyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMjdhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1b1d2e;--vino:#6b2447;--vino2:#541b37;--ambar:#e2a64a;--niebla:#f2f2f5;--linea:#dfdfe6;--texto:#272937;--suave:#686b7c;--ft:'Jost','Century Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#fff;color:var(--texto);font:400 17px/1.65 'Source Sans 3',system-ui,'Segoe UI',sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--ft);font-weight:300;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}h3{font-size:1.4rem;font-weight:400}
+p{margin:0}a{color:var(--vino)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+main:focus{outline:none}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section.bloque{padding:clamp(60px,8vw,108px) 0}
+.sub{color:var(--suave);max-width:58ch;margin-top:14px;font-size:1.12rem}
+.nota{background:#0f101a;color:#e9d6ad;font-size:.8rem;text-align:center;padding:6px 14px;line-height:1.4}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;background:var(--vino);color:#fff;border:1px solid var(--vino);border-radius:3px;text-decoration:none;font:500 1rem var(--ft);letter-spacing:.01em;transition:background .25s,color .25s,border-color .25s}
+.boton:hover{background:var(--vino2)}
+.boton.linea{background:transparent;color:var(--texto);border-color:#b9bac6}.boton.linea:hover{border-color:var(--vino);color:var(--vino)}
+.boton.clara{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.boton.clara:hover{background:#fff;color:var(--noche)}
+.mas{display:inline-block;margin-top:22px;font:500 1rem var(--ft);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+.cab{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:26px;height:78px;padding:0 clamp(14px,3.4vw,44px);background:#fff;border-bottom:1px solid var(--linea);transition:background .35s,border-color .35s,color .35s}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font:400 1.3rem/1.1 var(--ft);white-space:nowrap}
+.marca img{width:46px;height:46px;border-radius:50%}
+.marca small{display:block;font:400 .8rem 'Source Sans 3',sans-serif;opacity:.75;margin-top:3px}
+.menu{margin-left:auto;display:flex;gap:30px}
+.menu a{color:inherit;text-decoration:none;font:400 1rem var(--ft);padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a[aria-current=page]{border-bottom-color:var(--ambar)}
+.res{min-height:44px;padding:0 22px}
+.hamb{display:none}
+.cab.sobre{background:linear-gradient(180deg,rgba(12,13,24,.62),rgba(12,13,24,0));border-color:transparent;color:#fff}
+.cab.sobre .res{background:#fff;border-color:#fff;color:var(--noche)}
+
+/* portada */
+.hero{position:relative;margin-top:-78px;height:max(580px,calc(100vh - 80px));max-height:880px;overflow:hidden;background:var(--noche);color:#fff}
+.diapo{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.diapo img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 8s linear}
+.diapo.activa{opacity:1}.diapo.activa img{transform:scale(1.11)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,15,28,.82) 0,rgba(14,15,28,.55) 34%,rgba(14,15,28,0) 62%),linear-gradient(0deg,rgba(14,15,28,.55),rgba(14,15,28,0) 34%);pointer-events:none}
+.titular{position:absolute;z-index:2;right:clamp(18px,6vw,96px);top:50%;transform:translateY(-60%);width:min(480px,86vw)}
+.titular h1{font-size:clamp(3rem,6.2vw,5.4rem);font-weight:300;letter-spacing:-.01em;animation:aparecer 1.1s .15s both}
+.titular p{font-size:1.25rem;margin:18px 0 30px;max-width:36ch;animation:aparecer 1.1s .4s both}
+.titular .botones{animation:aparecer 1.1s .6s both}
+@keyframes aparecer{from{opacity:0;transform:translateY(18px)}}
+.botones{display:flex;gap:12px;flex-wrap:wrap}
+.guia{position:absolute;z-index:2;left:clamp(18px,3.4vw,44px);bottom:74px;display:flex;gap:10px;align-items:center}
+.guia button{width:46px;height:24px;padding:0;border:0;background:none;position:relative}
+.guia button:before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.4)}
+.guia button[aria-current=true]:before{background:#fff;height:3px}
+.guia span{font-size:.92rem;margin-left:6px;opacity:.9}
+
+.barra{position:relative;z-index:5;margin-top:-46px}
+.barra form{background:#fff;box-shadow:0 18px 50px rgba(20,22,45,.18);border-radius:4px;display:grid;grid-template-columns:1fr 1fr .8fr 1.2fr auto;align-items:stretch}
+.barra label{display:block;padding:14px 20px;border-right:1px solid var(--linea);font-size:.86rem;color:var(--suave)}
+.barra input,.barra select{display:block;width:100%;border:0;background:transparent;padding:2px 0 0;font:400 1.08rem var(--ft);color:var(--texto);min-height:32px}
+.barra .boton{margin:12px;min-height:56px}
+
+.dos{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center}
+.alta{position:relative}.alta img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 30%;border-radius:3px}
+.ref{display:block;color:var(--suave);font-size:.82rem;margin-top:8px}
+.datos{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--linea)}
+.datos li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.datos b{font:400 1.05rem var(--ft);text-align:right}
+
+.cabecera{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:42px}
+.fichas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ficha{text-decoration:none;color:var(--texto);display:block}
+.ficha .img{overflow:hidden;border-radius:3px;aspect-ratio:4/3;background:var(--niebla)}
+.ficha img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ficha:hover img{transform:scale(1.07)}
+.ficha h3{margin-top:18px}.ficha p{color:var(--suave)}
+.ficha .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--linea);margin-top:14px;padding-top:12px}
+.ficha .pr b{font:400 1.45rem var(--ft);color:var(--vino)}.ficha .pr span{font-size:.9rem;color:var(--suave)}
+
+.oscuro{background:var(--noche);color:#fff}.oscuro .sub{color:#b9bbd0}
+.pestanas{display:flex;gap:26px;margin:28px 0 20px;border-bottom:1px solid rgba(255,255,255,.16)}
+.pestanas button{background:none;border:0;border-bottom:2px solid transparent;color:#b9bbd0;padding:8px 0;font:400 1.1rem var(--ft)}
+.pestanas button[aria-pressed=true]{color:#fff;border-bottom-color:var(--ambar)}
+.visita{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;align-items:start}
+.lente{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/2}
+.plano{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.plano img{width:100%;height:100%;object-fit:cover}
+.punto{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid #fff;background:rgba(15,16,26,.35);transition:transform 1.1s cubic-bezier(.6,0,.2,1),background .3s;padding:0}
+.punto:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.punto:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #fff;animation:onda 2.4s ease-out infinite}
+.punto[aria-pressed=true]{background:var(--ambar)}.punto[aria-pressed=true]:before{display:none}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.detalles{list-style:none;margin:0;padding:0}
+.detalles button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;padding:12px 0}
+.detalles b{display:block;font:400 1.12rem var(--ft)}
+.detalles small{display:block;max-height:0;overflow:hidden;color:#b9bbd0;font-size:.98rem;transition:max-height .5s}
+.detalles button[aria-pressed=true] b{color:var(--ambar)}.detalles button[aria-pressed=true] small{max-height:6em}
+
+.servi{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:40px}
+.servi div{background:#fff;padding:30px 28px}
+.servi svg{width:34px;height:34px;fill:none;stroke:var(--vino);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.servi p{color:var(--suave);font-size:1rem;margin-top:4px}
+.gris{background:var(--niebla)}
+
+.opiniones{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:start}
+.nota-g{font:300 6.4rem/1 var(--ft);color:var(--vino)}
+.est{color:#c8861c;letter-spacing:3px}
+.citas{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.citas figure{margin:0;padding:22px 0;border-top:1px solid var(--linea)}
+.citas blockquote{margin:8px 0;font:300 1.3rem/1.45 var(--ft)}
+.citas figcaption{color:var(--suave);font-size:.95rem}
+
+.franja{position:relative;min-height:520px;display:flex;align-items:center;color:#fff;background:var(--noche);overflow:hidden}
+.franja>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.franja:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,15,28,.9) 0,rgba(14,15,28,.6) 45%,rgba(14,15,28,.1) 75%)}
+.franja .w{position:relative;z-index:1;width:100%}
+.franja .caja{margin-left:auto;max-width:470px;padding:60px 0}
+.franja p{margin:16px 0 26px;font-size:1.15rem}
+.hora{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:16px}
+.hora b{font:300 3.6rem/1 var(--ft);font-variant-numeric:tabular-nums}
+
+.llegar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+
+.titulo{padding:clamp(46px,6vw,80px) 0 34px;border-bottom:1px solid var(--linea)}
+.titulo h1{font-size:clamp(2.4rem,5vw,4rem)}
+
+.fila{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(26px,4.5vw,64px);align-items:center;padding:44px 0;border-bottom:1px solid var(--linea)}
+.visor>button{display:block;width:100%;padding:0;border:0;background:var(--niebla);border-radius:3px;overflow:hidden;cursor:zoom-in}
+.visor>button img{width:100%;aspect-ratio:3/2;object-fit:cover;animation:fundir .6s}
+@keyframes fundir{from{opacity:.3}}
+.minis{display:flex;gap:8px;margin-top:8px;align-items:center}
+.minis button{padding:0;border:2px solid transparent;border-radius:3px;background:none;width:92px}.minis button[aria-pressed=true]{border-color:var(--vino)}
+.minis img{aspect-ratio:3/2;object-fit:cover}
+.minis .ref{margin:0 0 0 auto}
+.lista{list-style:none;padding:0;margin:22px 0;border-top:1px solid var(--linea)}
+.lista li{padding:8px 0;border-bottom:1px solid var(--linea)}
+.precio{margin:0 0 20px}.precio b{font:300 2.5rem var(--ft);color:var(--vino)}.precio span{color:var(--suave);margin-left:8px}
+
+details{border-bottom:1px solid var(--linea);padding:16px 0}summary{cursor:pointer;font:400 1.1rem var(--ft)}details p{color:var(--suave);margin-top:8px}
+
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:10px;grid-auto-flow:dense}
+.mosaico button{padding:0;border:0;background:var(--niebla);overflow:hidden;border-radius:3px;grid-column:span 2;grid-row:span 2;cursor:zoom-in}
+.mosaico button.an{grid-column:span 4;grid-row:span 4}.mosaico button.al{grid-row:span 4}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.mosaico button:hover img{transform:scale(1.05)}
+dialog{border:0;padding:0;background:transparent;max-width:min(95vw,1100px);color:#fff}
+dialog::backdrop{background:rgba(10,11,20,.95)}dialog img{max-height:80vh;margin:0 auto}
+.ctr{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ctr button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;min-height:44px;padding:0 18px}
+.ctr span{flex-basis:100%;order:-1;text-align:center;font-size:.95rem}
+
+.reserva{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(30px,5vw,70px);align-items:start}
+.reserva h2{font-size:1.5rem;font-weight:400;margin-bottom:16px}
+.elige{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.elige button{padding:0 0 12px;text-align:left;border:1px solid var(--linea);border-radius:3px;background:#fff;overflow:hidden}
+.elige img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:10px}
+.elige b,.elige small{display:block;padding:0 12px}.elige b{font:400 1.1rem var(--ft)}.elige small{color:var(--suave)}
+.elige button[aria-pressed=true]{border-color:var(--vino);box-shadow:0 0 0 2px var(--vino)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}.campos .todo{grid-column:1/-1}
+.campos label{font-size:.92rem;color:var(--suave)}
+.campos input,.campos select,.campos textarea{display:block;width:100%;margin-top:5px;min-height:50px;border:1px solid #c8c9d4;border-radius:3px;padding:10px 12px;background:#fff;color:var(--texto);font-size:1.05rem}
+.resumen{position:sticky;top:100px;background:var(--noche);color:#fff;border-radius:4px;overflow:hidden}
+.resumen>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.resumen>div{padding:22px 24px 26px}
+.resumen dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0}.resumen dt{color:#b9bbd0}.resumen dd{margin:0;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;margin-bottom:18px;gap:10px}.total b{font:300 2.2rem var(--ft);color:var(--ambar);white-space:nowrap}
+.resumen .boton{width:100%;background:var(--ambar);border-color:var(--ambar);color:#231506}.resumen .boton:hover{background:#f0b862}
+.error{color:#ffb4a8;min-height:1.6em;padding-top:6px}
+
+.pie{background:#12131f;color:#b9bbd0;padding:56px 0 110px}
+.pie .w{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:26px}
+.pie .pm{font:300 1.7rem var(--ft);color:#fff;margin-bottom:8px}
+.pie a{color:#fff;text-decoration:none}.pie div+div a{display:block;padding:4px 0}.pie a:hover{color:var(--ambar)}
+.pie .aviso{grid-column:1/-1;border-top:1px solid #2c2e42;padding-top:18px;font-size:.88rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1fa855;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#app>.vista-in{animation:fundir .55s}
+
+@media(max-width:960px){
+.cab{gap:10px;height:70px}.res{margin-left:auto;min-height:40px;padding:0 16px}
+.hamb{display:block;width:44px;height:44px;border:0;background:none;color:inherit;position:relative}
+.hamb span,.hamb span:before,.hamb span:after{content:"";position:absolute;left:10px;width:24px;height:2px;background:currentColor}.hamb span{top:21px}.hamb span:before{left:0;top:-8px}.hamb span:after{left:0;top:8px}
+.menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--noche);color:#fff;padding:8px 20px 16px;display:none}.menu.abierto{display:flex}.menu a{padding:12px 0;font-size:1.15rem}
+.hero{margin-top:-70px;height:max(560px,86vh);max-height:780px}
+.diapo:first-child img{object-position:30% 50%}
+.hero:after{background:linear-gradient(0deg,rgba(14,15,28,.9) 0,rgba(14,15,28,.65) 36%,rgba(14,15,28,0) 66%),linear-gradient(180deg,rgba(14,15,28,.4),transparent 22%)}
+.titular{left:20px;right:20px;top:auto;bottom:112px;transform:none;width:auto}
+.titular p{font-size:1.1rem;margin:12px 0 20px}.titular .clara{display:none}
+.guia{bottom:66px;left:20px}.guia span{display:none}
+.barra{margin-top:-40px}.barra form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.barra label{min-width:0}.barra input,.barra select{min-width:0;font-size:1rem}.barra label{border-bottom:1px solid var(--linea);padding:12px 14px}.barra label:nth-child(even){border-right:0}.barra .boton{grid-column:1/-1}
+.dos,.llegar,.fila,.reserva,.opiniones,.visita{grid-template-columns:minmax(0,1fr)}
+.fichas{grid-template-columns:minmax(0,1fr);max-width:480px}.ficha .img{aspect-ratio:4/3}
+.servi{grid-template-columns:1fr 1fr}.resumen{position:static}
+.franja{min-height:640px;align-items:flex-end}.franja:after{background:linear-gradient(0deg,rgba(14,15,28,.94) 0,rgba(14,15,28,.75) 50%,rgba(14,15,28,.1) 80%)}.franja>img{object-position:30% 0}.franja .caja{padding:240px 0 44px;margin:0}
+body.arriba .wa{opacity:0;pointer-events:none}
+.mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaico button{grid-column:span 1}.mosaico button.an{grid-column:span 2;grid-row:span 2}.mosaico button.al{grid-row:span 4}
+}
+@media(max-width:600px){
+.marca{font-size:1.1rem}.marca img{width:38px;height:38px}.marca small{display:none}
+.servi,.citas,.campos,.elige{grid-template-columns:minmax(0,1fr)}
+.elige button{display:grid;grid-template-columns:110px 1fr;align-content:center;padding:0}.elige img{grid-row:span 2;height:100%;margin:0}.elige b{align-self:end;padding-top:8px}.elige small{padding-bottom:8px}
+.pie .w{grid-template-columns:1fr 1fr}.barra label{padding:12px 10px}.barra .boton{padding:0 12px}.pie .w>div:first-child{grid-column:1/-1}
+.punto{width:28px;height:28px;margin:-14px 0 0 -14px}.punto:after{inset:9px}
+.lente{aspect-ratio:3/2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--vino:#1f4a43;--vino2:#163630;--ambar:#e0b565;--noche:#14231f}
+</style>
+</head>
+<body>
+<div class="nota">Ejemplo de Kuntek · Hotel Mirasierra no existe; fotos de muestra, precios y datos de ejemplo</div>
+<header class="cab" id="cab">
+ <a class="marca" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiMxZjRhNDMiLz48cGF0aCBkPSJNMTAgNDJsMTQtMTggOCAxMCA4LTE0IDE0IDIyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMjdhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt=""><span>Hotel Mirasierra<small>Su ciudad</small></span></a>
+ <nav class="menu" id="menu" aria-label="Secciones"></nav>
+ <a class="boton res" href="#reservar">Reservar</a>
+ <button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="pie">
+ <div class="w">
+  <div><p class="pm">Hotel Mirasierra</p><p>Jr. de ejemplo 123, Su ciudad</p><p><a href="tel:+51945906676">945 906 676</a></p><p>Recepción las 24 horas</p></div>
+  <div><a href="#habitaciones">Habitaciones</a><a href="#hotel">El hotel</a><a href="#fotos">Fotos</a></div>
+  <div><a href="#reservar">Reservar</a><a href="#ubicacion">Ubicación</a></div>
+  <p class="aviso">Fotos: Unsplash. Web de demostración hecha por Kevin Huamán (Kuntek). El formulario no guarda datos: solo prepara un mensaje de WhatsApp, que en este ejemplo llega a Kuntek.</p>
+ </div>
+</footer>
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.7z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.6-2.2-1-1 1c-1.2-.5-2.2-1.5-2.7-2.7l1-1-1-2.2z"/></svg></a>
+<dialog id="lb" aria-label="Foto ampliada"><img id="lbi" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div class="ctr"><button type="button" data-l="-1">Anterior</button><span id="lbt"></span><button type="button" data-l="1">Siguiente</button><button type="button" data-l="0">Cerrar</button></div></dialog>
+<script>
+(function(){
+"use strict";
+var C={"titulo": "Hotel Mirasierra · Web de hotel (ejemplo de Kuntek)", "nota": "Ejemplo de Kuntek · Hotel Mirasierra no existe; fotos de muestra, precios y datos de ejemplo", "nombre": "Hotel Mirasierra", "lugar": "Su ciudad", "ciudad": "Perú", "dir": "Jr. de ejemplo 123", "wa": "51945906676", "tel": "945 906 676", "horario": "Recepción las 24 horas", "aviso": "Fotos: Unsplash. Web de demostración hecha por Kevin Huamán (Kuntek). El formulario no guarda datos: solo prepara un mensaje de WhatsApp, que en este ejemplo llega a Kuntek.", "saludo": "Hola Kevin, estoy probando el ejemplo de web para hotel.", "ref": "Foto de muestra", "creditoFotos": "Fotos de muestra de Unsplash. En su web van las fotos de su hotel.", "mapa": "https://www.google.com/maps", "colores": {"vino": "#1f4a43", "vino2": "#163630", "ambar": "#e0b565", "noche": "#14231f"}, "fotos": {"terraza": ["https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1900&q=70&auto=format&fit=max", "Terraza con vista a los cerros"], "matri": ["https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1600&q=70&auto=format&fit=max", "Habitación matrimonial con lámparas"], "doble": ["https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=1600&q=70&auto=format&fit=max", "Habitación con dos camas"], "calida": ["https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=70&auto=format&fit=max", "Habitación con escritorio y ventana al jardín"], "simple": ["https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1600&q=70&auto=format&fit=max", "Habitación con velador y lámpara"], "clara": ["https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1600&q=70&auto=format&fit=max", "Habitación con ventana amplia"], "edificio": ["https://images.unsplash.com/photo-1455587734955-081b22074882?w=1200&q=70&auto=format&fit=max", "Edificio de un hotel con balcones"], "vista": ["https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=1600&q=70&auto=format&fit=max", "Habitación con vista a la ciudad al atardecer"], "sala": ["https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=70&auto=format&fit=max", "Habitación con sala de estar"]}, "lema": "Habitaciones tranquilas en el centro de la ciudad, a pocos pasos de la plaza.", "diapos": [["terraza", "La terraza"], ["matri", "Habitación matrimonial"], ["doble", "Habitación doble"], ["calida", "Habitación con vista al jardín"]], "intro": {"titulo": "Llegue, deje la maleta y descanse", "texto": "Aquí se cuenta en pocas líneas quiénes son, a quién reciben y qué hace especial a su hotel.", "datos": [["Ubicación", "A pasos de la plaza"], ["Recepción", "Las 24 horas"], ["En la habitación", "Cable, internet y agua caliente"], ["Reseñas", "Aquí va su nota de Google"]], "foto": "edificio"}, "habitaciones": {"s": {"n": "Simple", "p": 60, "pax": 1, "f": ["simple", "clara"], "t": "Para quien viaja solo.", "d": "Una cama, velador y buena luz para descansar o terminar el trabajo pendiente.", "l": ["Una cama", "Velador y lámpara", "Televisión por cable", "Agua caliente", "Internet"]}, "m": {"n": "Matrimonial", "p": 90, "pax": 2, "f": ["matri", "sala"], "t": "Cama amplia para dos personas.", "d": "Para dos, con lámparas de lectura, televisor y cortinas gruesas.", "l": ["Cama de dos plazas", "Lámparas de lectura", "Televisión por cable", "Agua caliente", "Internet"]}, "d": {"n": "Doble", "p": 110, "pax": 2, "f": ["doble"], "t": "Dos camas para familia o compañeros de viaje.", "d": "Dos camas separadas, espacio para el equipaje y un rincón para sentarse.", "l": ["Dos camas", "Sillas y mesa", "Televisión por cable", "Agua caliente", "Internet"]}}, "habIntro": "Tipos y precios de ejemplo. En su web van sus habitaciones y sus fotos.", "visita": {"d": {"img": "doble", "n": "Habitación doble", "p": [["Dos camas", 64, 72, "Separadas, con ropa de cama a juego."], ["Sillones", 28, 68, "Un rincón para conversar o revisar el celular."], ["Cabeceras", 72, 43, "Acolchadas, para sentarse a ver televisión."], ["Luces", 66, 27, "Lámparas colgantes junto a las camas."]]}, "m": {"img": "calida", "n": "Habitación matrimonial", "p": [["Cama de dos plazas", 68, 66, "Amplia, con velador a cada lado."], ["Escritorio", 33, 59, "Mesa y silla para trabajar."], ["Batas", 8, 30, "Colgadas junto a la entrada."], ["Ventana al jardín", 42, 40, "Entra luz natural durante el día."]]}}, "servicios": [["agua", "Agua caliente", "Para la ducha después del viaje."], ["tv", "Televisión por cable", "En las habitaciones."], ["net", "Internet", "Para trabajar o comunicarse con casa."], ["reloj", "Recepción las 24 horas", "Llegue de noche o salga temprano."], ["salida", "Salida a las 12:00 m.", "La hora que su hotel use."], ["auto", "Cochera", "Si su hotel la tiene."]], "llegada": {"foto": "vista", "titulo": "¿Su bus llega de noche?", "texto": "La recepción atiende las 24 horas. Avise a qué hora calcula llegar para que lo esperen.", "mensaje": "Voy a llegar de noche, calculo llegar a las "}, "resenas": {"titulo": "Aquí van sus reseñas de Google", "texto": "Su web muestra la nota de su ficha y comentarios reales de sus huéspedes, con el nombre de quien los escribió. En este ejemplo no inventamos ninguno.", "lista": []}, "ubicacion": {"titulo": "En el centro de la ciudad", "texto": "Dirección, referencia y botón para llegar con Google Maps.", "atencion": "Las 24 horas", "cerca": [["Plaza de Armas", "Pocos pasos"], ["Terminal de buses", "Unos minutos"], ["Mercado y bancos", "A pie"]], "nota": "Datos de ejemplo."}, "hotelSub": "Un hotel de ejemplo para mostrar cómo se vería el suyo.", "faq": [["¿Puedo llegar de madrugada?", "La atención es las 24 horas. Avise su hora aproximada para que lo esperen."], ["¿A qué hora debo dejar la habitación?", "A las 12:00 m. (dato de ejemplo)."], ["¿Tienen cochera?", "Aquí se indica si hay y cuánto cuesta."], ["¿Cómo confirmo mi reserva?", "El hotel responde por WhatsApp con la disponibilidad y el precio."]], "galeria": ["terraza", "matri", "doble", "edificio", "calida", "vista", "simple", "clara"], "formas": {"terraza": "an", "edificio": "al"}};
+var F={},ALT={};Object.keys(C.fotos).forEach(function(k){F[k]=C.fotos[k][0];ALT[k]=C.fotos[k][1]});
+var HAB=C.habitaciones,VISITA=C.visita,DIAPOS=C.diapos,GAL=C.galeria,FORMA=C.formas||{},MAPA=C.mapa;
+var NAV=[["inicio","Inicio"],["habitaciones","Habitaciones"],["hotel","El hotel"],["fotos","Fotos"],["ubicacion","Ubicación"]];
+var app=document.getElementById("app"),cab=document.getElementById("cab"),menu=document.getElementById("menu"),hamb=document.getElementById("hamb");
+var quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function $(s,r){return(r||document).querySelector(s)}function $$(s,r){return[].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(t){return"https://wa.me/"+C.wa+"?text="+encodeURIComponent(C.saludo+" "+t)}
+function chota(){return new Date(Date.now()-5*36e5)}
+function iso(d){return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2)}
+function fch(s){var p=s.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function mas(s,n){var d=fch(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)}
+function corta(s){if(!s)return"";var d=fch(s),S=["dom","lun","mar","mié","jue","vie","sáb"],M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];return S[d.getUTCDay()]+" "+d.getUTCDate()+" "+M[d.getUTCMonth()]}
+var HOY=iso(chota()),R={in:HOY,out:mas(HOY,1),hab:"m",pax:2,hora:"",nombre:"",nota:""};
+function noches(){if(!R.in||!R.out)return 0;return Math.round((fch(R.out)-fch(R.in))/864e5)}
+function img(k,extra){return'<img src="'+F[k]+'" alt="'+ALT[k]+'"'+(extra||"")+'>'}
+
+function campoFecha(){return'<label>Llegada<input type="date" data-r="in" min="'+HOY+'" value="'+R.in+'"></label><label>Salida<input type="date" data-r="out" min="'+mas(HOY,1)+'" value="'+R.out+'"></label><label>Huéspedes<select data-r="pax">'+[1,2,3,4].map(function(n){return'<option'+(n==R.pax?" selected":"")+'>'+n+'</option>'}).join("")+'</select></label>'}
+function fichas(sin){return'<div class="fichas">'+["s","m","d"].filter(function(k){return k!==sin}).map(function(k){var h=HAB[k];return'<a class="ficha" href="#habitacion-'+k+'"><div class="img">'+img(h.f[0])+'</div><h3>'+h.n+'</h3><p>'+h.t+'</p><div class="pr"><b>S/ '+h.p+'</b><span>por noche, precio de ejemplo</span></div></a>'}).join("")+'</div>'}
+
+var IC={agua:'<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>',tv:'<rect x="3" y="5" width="18" height="12" rx="1.500"/><path d="M8 21h8M12 17v4"/>',net:'<path d="M2.500 9a14 14 0 0 1 19 0M6 12.700a9 9 0 0 1 12 0M9.500 16.300a4 4 0 0 1 5 0"/><circle cx="12" cy="19.500" r=".8"/>',reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',salida:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',auto:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M6 16v2.500M18 16v2.500"/>'};
+function servicios(){return'<div class="servi">'+C.servicios.map(function(s){return'<div><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[s[0]]+'</svg><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'}).join("")+'</div>'}
+
+var VK="d";
+function visita(){var v=VISITA[VK];return'<div class="pestanas" role="group" aria-label="Elegir habitación">'+["d","m"].map(function(k){return'<button type="button" data-vis="'+k+'" aria-pressed="'+(k===VK)+'">'+VISITA[k].n+'</button>'}).join("")+'</div><div class="visita"><div><div class="lente" id="lente"><div class="plano" id="plano">'+img(v.img)+'</div>'+v.p.map(function(p,i){return'<button type="button" class="punto" data-pt="'+i+'" style="left:'+p[1]+'%;top:'+p[2]+'%" aria-pressed="false" aria-label="Acercar: '+p[0]+'"></button>'}).join("")+'</div><span class="ref">'+C.ref+'. Toque un punto para acercarse; tóquelo otra vez para ver todo.</span></div><ul class="detalles">'+v.p.map(function(p,i){return'<li><button type="button" data-pt="'+i+'" aria-pressed="false"><b>'+p[0]+'</b><small>'+p[3]+'</small></button></li>'}).join("")+'</ul></div>'}
+var PT=-1;
+function acercar(i){var v=VISITA[VK],K=1.9;PT=(PT===i)?-1:i;var tx=0,ty=0,k=1;
+ if(PT>=0){k=K;var p=v.p[PT];tx=Math.min(0,Math.max(100-100*K,50-p[1]*K));ty=Math.min(0,Math.max(100-100*K,50-p[2]*K))}
+ var pl=$("#plano");pl.style.transformOrigin="0 0";pl.style.transform="translate("+tx+"%,"+ty+"%) scale("+k+")";
+ $$(".punto").forEach(function(b,j){var q=v.p[j],x=q[1]*k+tx,y=q[2]*k+ty,l=$("#lente");b.style.transform="translate("+((x-q[1])/100*l.clientWidth)+"px,"+((y-q[2])/100*l.clientHeight)+"px)"});
+ $$("[data-pt]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.pt===PT)})}
+
+function opiniones(){var o=C.resenas;
+ if(!o.lista.length)return'<section class="bloque"><div class="w"><h2>'+o.titulo+'</h2><p class="sub">'+o.texto+'</p></div></section>';
+ return'<section class="bloque"><div class="w opiniones"><div><h2>'+o.titulo+'</h2><p class="nota-g">'+o.nota+'</p><p class="est" aria-hidden="true">'+o.estrellas+'</p><p class="sub">'+o.texto+'</p><a class="mas" target="_blank" rel="noopener" href="'+MAPA+'">Ver en Google Maps</a></div><div class="citas">'+o.lista.map(function(r){return'<figure><p class="est" aria-label="'+r[0]+' de 5">'+"★★★★★".slice(0,r[0])+'</p><blockquote>“'+r[1]+'”</blockquote><figcaption>'+r[2]+', en Google</figcaption></figure>'}).join("")+'</div></div></section>'}
+function tarde(){var t=C.llegada;return'<section class="franja">'+img(t.foto)+'<div class="w"><div class="caja"><h2>'+t.titulo+'</h2><p>'+t.texto+'</p><div class="hora"><b id="hora">--:--</b><span>hora actual en '+C.ciudad+'</span></div><a class="boton clara" target="_blank" rel="noopener" href="'+wa(t.mensaje)+'">Avisar mi hora de llegada</a></div></div></section>'}
+function datos(l){return'<ul class="datos">'+l.map(function(x){return'<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join("")+'</ul>'}
+function ubic(){var u=C.ubicacion;return'<section class="bloque"><div class="w llegar"><div><h2>'+u.titulo+'</h2><p class="sub">'+u.texto+'</p>'+datos([["Dirección",C.dir],["Celular y WhatsApp",'<a href="tel:+'+C.wa+'">'+C.tel+'</a>'],["Atención",u.atencion]])+'<div class="botones" style="margin-top:28px"><a class="boton" target="_blank" rel="noopener" href="'+MAPA+'">Cómo llegar en Google Maps</a><a class="boton linea" target="_blank" rel="noopener" href="'+wa("¿Me envían indicaciones para llegar?")+'">Pedir indicaciones</a></div></div><div><h2>Cerca del hotel</h2>'+datos(u.cerca)+'<span class="ref">'+u.nota+'</span></div></div></section>'}
+
+var P={};
+P.inicio=function(){var I=C.intro;
+ return'<section class="hero" aria-label="'+C.nombre+'">'+DIAPOS.map(function(d,i){return'<div class="diapo'+(i?"":" activa")+'">'+img(d[0])+'</div>'}).join("")+
+ '<div class="titular"><h1>'+C.nombre+'</h1><p>'+C.lema+'</p><div class="botones"><a class="boton" href="#reservar">Reservar habitación</a><a class="boton clara" href="#habitaciones">Ver habitaciones</a></div></div>'+
+ '<div class="guia">'+DIAPOS.map(function(d,i){return'<button type="button" data-d="'+i+'" aria-current="'+!i+'" aria-label="'+d[1]+'"></button>'}).join("")+'<span id="pie-d">'+DIAPOS[0][1]+'</span></div></section>'+
+ '<div class="barra w"><form id="barra">'+campoFecha()+'<label>Habitación<select data-r="hab">'+["s","m","d"].map(function(k){return'<option value="'+k+'"'+(k===R.hab?" selected":"")+'>'+HAB[k].n+'</option>'}).join("")+'</select></label><button class="boton" type="submit">Consultar disponibilidad</button></form></div>'+
+ '<section class="bloque"><div class="w dos"><div><h2>'+I.titulo+'</h2><p class="sub">'+I.texto+'</p>'+datos(I.datos)+'<a class="mas" href="#hotel">Conocer el hotel</a></div><div class="alta">'+img(I.foto)+'<span class="ref">'+C.ref+'.</span></div></div></section>'+
+ '<section class="bloque gris"><div class="w"><div class="cabecera"><div><h2>Habitaciones</h2><p class="sub">Elija según su viaje.</p></div><a class="mas" href="#habitaciones">Ver las tres en detalle</a></div>'+fichas()+'</div></section>'+
+ '<section class="bloque oscuro"><div class="w"><h2>Mire la habitación de cerca</h2><p class="sub">Toque los detalles antes de reservar, como si abriera la puerta.</p><div id="visita">'+visita()+'</div></div></section>'+
+ '<section class="bloque"><div class="w"><h2>Lo que encuentra al hospedarse</h2>'+servicios()+'</div></section>'+tarde()+opiniones()+'<div class="gris">'+ubic()+'</div>'};
+
+function visor(h){return'<div class="visor"><button type="button" data-ver="'+h.f[0]+'">'+img(h.f[0])+'</button><div class="minis">'+(h.f.length>1?h.f.map(function(f,i){return'<button type="button" data-mini="'+f+'" aria-pressed="'+!i+'" aria-label="'+ALT[f]+'"><img src="'+F[f]+'" alt=""></button>'}).join(""):"")+'<span class="ref">'+C.ref+'</span></div></div>'}
+function fila(k,det){var h=HAB[k];return'<article class="fila">'+visor(h)+'<div><h2>'+h.n+'</h2><p class="sub">'+h.d+'</p><ul class="lista">'+h.l.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><p class="precio"><b>S/ '+h.p+'</b><span>por noche, precio de ejemplo</span></p><div class="botones"><button class="boton" type="button" data-pedir="'+k+'">Reservar</button>'+(det?"":'<a class="boton linea" href="#habitacion-'+k+'">Ver detalle</a>')+'</div></div></article>'}
+function titulo(t,s){return'<header class="titulo"><div class="w"><h1>'+t+'</h1><p class="sub">'+s+'</p></div></header>'}
+P.habitaciones=function(){return titulo("Habitaciones",C.habIntro)+'<div class="w" style="padding-bottom:70px">'+fila("s")+fila("m")+fila("d")+'</div>'+tarde()};
+P.habitacion=function(k){var h=HAB[k];return titulo("Habitación "+h.n.toLowerCase(),h.t)+'<div class="w">'+fila(k,true)+'</div><section class="bloque"><div class="w"><h2 style="margin-bottom:30px">Las otras habitaciones</h2>'+fichas(k)+'</div></section>'};
+P.hotel=function(){return titulo("El hotel",C.hotelSub)+'<section class="bloque"><div class="w dos"><div class="alta">'+img(C.intro.foto)+'<span class="ref">'+C.ref+'.</span></div><div><h2>Antes de llegar</h2><div style="margin-top:20px">'+C.faq.map(function(q,i){return'<details'+(i?"":" open")+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div></div></div></section><section class="bloque gris"><div class="w"><h2>Servicios</h2>'+servicios()+'</div></section>'+opiniones()+tarde()};
+P.fotos=function(){return titulo("Fotos","Toque una foto para verla grande.")+'<section class="bloque"><div class="w"><div class="mosaico">'+GAL.map(function(f){return'<button type="button" class="'+(FORMA[f]||"")+'" data-ver="'+f+'">'+img(f)+'</button>'}).join("")+'</div><span class="ref">'+C.creditoFotos+'</span></div></section>'};
+P.ubicacion=function(){return titulo("Ubicación",C.dir+", "+C.ciudad+".")+ubic()+tarde()};
+
+function resumen(){var h=HAB[R.hab],n=noches();return'<dl><dt>Llegada</dt><dd>'+(corta(R.in)||"Por elegir")+'</dd><dt>Salida</dt><dd>'+(corta(R.out)||"Por elegir")+'</dd><dt>Noches</dt><dd>'+(n>0?n:"Revise las fechas")+'</dd><dt>Habitación</dt><dd>'+h.n+'</dd><dt>Huéspedes</dt><dd>'+R.pax+'</dd></dl><div class="total"><span>Aproximado, de ejemplo</span><b>S/ '+(n>0?n*h.p:0)+'</b></div>'}
+function pintaResumen(){var r=$("#res-datos");if(!r)return;r.innerHTML=resumen();var i=$("#res-img");i.src=F[HAB[R.hab].f[0]];i.alt=ALT[HAB[R.hab].f[0]]}
+P.reservar=function(){return titulo("Reservar","Complete sus datos y envíe el pedido por WhatsApp. El hotel confirma disponibilidad y precio.")+'<section class="bloque"><div class="w reserva"><div><h2>Habitación</h2><div class="elige">'+["s","m","d"].map(function(k){var h=HAB[k];return'<button type="button" data-hab="'+k+'" aria-pressed="'+(R.hab===k)+'"><img src="'+F[h.f[0]]+'" alt=""><b>'+h.n+'</b><small>S/ '+h.p+', de ejemplo</small></button>'}).join("")+'</div><h2>Fechas</h2><div class="campos">'+campoFecha()+'<label>Hora aproximada de llegada<input type="time" data-r="hora" value="'+R.hora+'"></label></div><h2>Sus datos</h2><div class="campos"><label class="todo">Nombre y apellido<input data-r="nombre" autocomplete="name" value="'+esc(R.nombre)+'"></label><label class="todo">Algo que el hotel deba saber (opcional)<textarea data-r="nota" rows="3">'+esc(R.nota)+'</textarea></label></div></div>'+
+ '<aside class="resumen" aria-live="polite"><img id="res-img" src="'+F[HAB[R.hab].f[0]]+'" alt="'+ALT[HAB[R.hab].f[0]]+'"><div><h3>Su reserva</h3><div id="res-datos">'+resumen()+'</div><button class="boton" type="button" data-enviar>Enviar por WhatsApp</button><p class="error" id="error" role="alert"></p></div></aside></div></section>'};
+
+function ruta(){var h=location.hash.slice(1)||"inicio",m=/^habitacion-([smd])$/.exec(h);if(m)return{p:"habitaciones",k:m[1]};return{p:P[h]&&h!=="habitacion"?h:"inicio"}}
+function cabEstado(){document.body.classList.toggle("arriba",ruta().p==="inicio"&&scrollY<220);cab.classList.toggle("sobre",ruta().p==="inicio"&&scrollY<60&&!menu.classList.contains("abierto"))}
+var turno=0,reloj;
+function diapo(i){var d=$$(".diapo");if(!d.length)return;turno=(i+d.length)%d.length;d.forEach(function(x,j){x.classList.toggle("activa",j===turno)});$$("[data-d]").forEach(function(x,j){x.setAttribute("aria-current",j===turno)});$("#pie-d").textContent=DIAPOS[turno][1]}
+function girar(){clearInterval(reloj);if(!quieto&&ruta().p==="inicio")reloj=setInterval(function(){diapo(turno+1)},6000)}
+function cerrarMenu(){menu.classList.remove("abierto");hamb.setAttribute("aria-expanded","false")}
+function pintar(){var r=ruta();cerrarMenu();PT=-1;turno=0;app.innerHTML='<div class="vista-in">'+(r.k?P.habitacion(r.k):P[r.p]())+'</div>';
+ menu.innerHTML=NAV.map(function(x){return'<a href="#'+x[0]+'"'+(x[0]===r.p?' aria-current="page"':"")+'>'+x[1]+'</a>'}).join("");
+ window.scrollTo(0,0);cabEstado();tic();girar();
+ if(r.p==="inicio"){var a=$(".diapo.activa");if(a&&!quieto){a.classList.remove("activa");a.offsetWidth;requestAnimationFrame(function(){a.classList.add("activa")})}}
+ $("#wa").href=wa(r.k?"Quisiera consultar por la habitación "+HAB[r.k].n.toLowerCase()+".":"Quisiera consultar por una habitación.")}
+function tic(){var e=$("#hora");if(e){var d=chota();e.textContent=("0"+d.getUTCHours()).slice(-2)+":"+("0"+d.getUTCMinutes()).slice(-2)}}
+setInterval(tic,15000);
+
+var lb=$("#lb"),act=0;
+function ver(i){act=(i+GAL.length)%GAL.length;var f=GAL[act];$("#lbi").src=F[f];$("#lbi").alt=ALT[f];$("#lbt").textContent=ALT[f]+". "+C.ref+"."}
+function fechasOk(){if(!R.in||!R.out||noches()<1)return"La salida debe ser al menos un día después de la llegada.";if(R.in<HOY)return"La llegada no puede ser una fecha pasada.";return""}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[href^='#']");if(a&&a.getAttribute("href")===location.hash){e.preventDefault();pintar();return}
+ var b=e.target.closest("button");
+ if(!b){if(e.target===lb)lb.close();return}
+ var d=b.dataset;
+ if(b===hamb){var ab=menu.classList.toggle("abierto");hamb.setAttribute("aria-expanded",ab);cabEstado();return}
+ if(d.l!==undefined){if(d.l==="0")lb.close();else ver(act+ +d.l);return}
+ if(d.d!==undefined){diapo(+d.d);girar();return}
+ if(d.vis){VK=d.vis;PT=-1;$("#visita").innerHTML=visita();return}
+ if(d.pt!==undefined){acercar(+d.pt);return}
+ if(d.ver){ver(GAL.indexOf(d.ver));lb.showModal();return}
+ if(d.mini){var v=b.closest(".visor"),big=$(":scope>button",v),im=big.firstElementChild,n=im.cloneNode();n.src=F[d.mini];n.alt=ALT[d.mini];big.replaceChild(n,im);big.dataset.ver=d.mini;$$("[data-mini]",v).forEach(function(x){x.setAttribute("aria-pressed",x===b)});return}
+ if(d.pedir){R.hab=d.pedir;R.pax=HAB[d.pedir].pax;location.hash="reservar";return}
+ if(d.hab){R.hab=d.hab;$$("[data-hab]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});pintaResumen();return}
+ if(d.enviar!==undefined){var er=fechasOk()||(R.nombre.trim()?"":"Escriba su nombre para enviar el pedido.");if(er){$("#error").textContent=er;return}
+  var n2=noches();window.open(wa("Quisiera reservar:\nNombre: "+R.nombre.trim()+"\nHabitación: "+HAB[R.hab].n+"\nHuéspedes: "+R.pax+"\nLlegada: "+corta(R.in)+(R.hora?", cerca de las "+R.hora:"")+"\nSalida: "+corta(R.out)+" ("+n2+(n2===1?" noche":" noches")+")"+(R.nota.trim()?"\nNota: "+R.nota.trim():"")+"\n¿Me confirman disponibilidad y precio?"),"_blank","noopener")}
+});
+document.addEventListener("submit",function(e){if(e.target.id==="barra"){e.preventDefault();location.hash="reservar"}});
+function campo(e){var k=e.target.dataset&&e.target.dataset.r;if(!k)return;R[k]=e.target.value;if(k==="in"&&R.in&&noches()<1){R.out=mas(R.in,1);var o=$('[data-r="out"]');if(o)o.value=R.out}var er=$("#error");if(er)er.textContent="";pintaResumen()}
+document.addEventListener("input",campo);document.addEventListener("change",campo);
+lb.addEventListener("keydown",function(e){if(e.key==="ArrowRight")ver(act+1);if(e.key==="ArrowLeft")ver(act-1)});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("abierto")){cerrarMenu();cabEstado();hamb.focus()}});
+addEventListener("scroll",cabEstado,{passive:true});
+addEventListener("resize",function(){if(PT>=0){var i=PT;PT=-1;acercar(i)}});
+addEventListener("hashchange",pintar);
+pintar();
+})();
+
+</script>
+</body>
+</html>

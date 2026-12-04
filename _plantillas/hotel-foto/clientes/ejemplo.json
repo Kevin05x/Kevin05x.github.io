@@ -1,0 +1,317 @@
+{
+ "titulo": "Hotel Mirasierra · Web de hotel (ejemplo de Kuntek)",
+ "nota": "Ejemplo de Kuntek · Hotel Mirasierra no existe; fotos de muestra, precios y datos de ejemplo",
+ "nombre": "Hotel Mirasierra",
+ "lugar": "Su ciudad",
+ "ciudad": "Perú",
+ "dir": "Jr. de ejemplo 123",
+ "wa": "51945906676",
+ "tel": "945 906 676",
+ "horario": "Recepción las 24 horas",
+ "aviso": "Fotos: Unsplash. Web de demostración hecha por Kevin Huamán (Kuntek). El formulario no guarda datos: solo prepara un mensaje de WhatsApp, que en este ejemplo llega a Kuntek.",
+ "saludo": "Hola Kevin, estoy probando el ejemplo de web para hotel.",
+ "ref": "Foto de muestra",
+ "creditoFotos": "Fotos de muestra de Unsplash. En su web van las fotos de su hotel.",
+ "mapa": "https://www.google.com/maps",
+ "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiMxZjRhNDMiLz48cGF0aCBkPSJNMTAgNDJsMTQtMTggOCAxMCA4LTE0IDE0IDIyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMjdhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=",
+ "colores": {
+  "vino": "#1f4a43",
+  "vino2": "#163630",
+  "ambar": "#e0b565",
+  "noche": "#14231f"
+ },
+ "fotos": {
+  "terraza": [
+   "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1900&q=70&auto=format&fit=max",
+   "Terraza con vista a los cerros"
+  ],
+  "matri": [
+   "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1600&q=70&auto=format&fit=max",
+   "Habitación matrimonial con lámparas"
+  ],
+  "doble": [
+   "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=1600&q=70&auto=format&fit=max",
+   "Habitación con dos camas"
+  ],
+  "calida": [
+   "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=70&auto=format&fit=max",
+   "Habitación con escritorio y ventana al jardín"
+  ],
+  "simple": [
+   "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1600&q=70&auto=format&fit=max",
+   "Habitación con velador y lámpara"
+  ],
+  "clara": [
+   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1600&q=70&auto=format&fit=max",
+   "Habitación con ventana amplia"
+  ],
+  "edificio": [
+   "https://images.unsplash.com/photo-1455587734955-081b22074882?w=1200&q=70&auto=format&fit=max",
+   "Edificio de un hotel con balcones"
+  ],
+  "vista": [
+   "https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=1600&q=70&auto=format&fit=max",
+   "Habitación con vista a la ciudad al atardecer"
+  ],
+  "sala": [
+   "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=70&auto=format&fit=max",
+   "Habitación con sala de estar"
+  ]
+ },
+ "lema": "Habitaciones tranquilas en el centro de la ciudad, a pocos pasos de la plaza.",
+ "diapos": [
+  [
+   "terraza",
+   "La terraza"
+  ],
+  [
+   "matri",
+   "Habitación matrimonial"
+  ],
+  [
+   "doble",
+   "Habitación doble"
+  ],
+  [
+   "calida",
+   "Habitación con vista al jardín"
+  ]
+ ],
+ "intro": {
+  "titulo": "Llegue, deje la maleta y descanse",
+  "texto": "Aquí se cuenta en pocas líneas quiénes son, a quién reciben y qué hace especial a su hotel.",
+  "datos": [
+   [
+    "Ubicación",
+    "A pasos de la plaza"
+   ],
+   [
+    "Recepción",
+    "Las 24 horas"
+   ],
+   [
+    "En la habitación",
+    "Cable, internet y agua caliente"
+   ],
+   [
+    "Reseñas",
+    "Aquí va su nota de Google"
+   ]
+  ],
+  "foto": "edificio"
+ },
+ "habitaciones": {
+  "s": {
+   "n": "Simple",
+   "p": 60,
+   "pax": 1,
+   "f": [
+    "simple",
+    "clara"
+   ],
+   "t": "Para quien viaja solo.",
+   "d": "Una cama, velador y buena luz para descansar o terminar el trabajo pendiente.",
+   "l": [
+    "Una cama",
+    "Velador y lámpara",
+    "Televisión por cable",
+    "Agua caliente",
+    "Internet"
+   ]
+  },
+  "m": {
+   "n": "Matrimonial",
+   "p": 90,
+   "pax": 2,
+   "f": [
+    "matri",
+    "sala"
+   ],
+   "t": "Cama amplia para dos personas.",
+   "d": "Para dos, con lámparas de lectura, televisor y cortinas gruesas.",
+   "l": [
+    "Cama de dos plazas",
+    "Lámparas de lectura",
+    "Televisión por cable",
+    "Agua caliente",
+    "Internet"
+   ]
+  },
+  "d": {
+   "n": "Doble",
+   "p": 110,
+   "pax": 2,
+   "f": [
+    "doble"
+   ],
+   "t": "Dos camas para familia o compañeros de viaje.",
+   "d": "Dos camas separadas, espacio para el equipaje y un rincón para sentarse.",
+   "l": [
+    "Dos camas",
+    "Sillas y mesa",
+    "Televisión por cable",
+    "Agua caliente",
+    "Internet"
+   ]
+  }
+ },
+ "habIntro": "Tipos y precios de ejemplo. En su web van sus habitaciones y sus fotos.",
+ "visita": {
+  "d": {
+   "img": "doble",
+   "n": "Habitación doble",
+   "p": [
+    [
+     "Dos camas",
+     64,
+     72,
+     "Separadas, con ropa de cama a juego."
+    ],
+    [
+     "Sillones",
+     28,
+     68,
+     "Un rincón para conversar o revisar el celular."
+    ],
+    [
+     "Cabeceras",
+     72,
+     43,
+     "Acolchadas, para sentarse a ver televisión."
+    ],
+    [
+     "Luces",
+     66,
+     27,
+     "Lámparas colgantes junto a las camas."
+    ]
+   ]
+  },
+  "m": {
+   "img": "calida",
+   "n": "Habitación matrimonial",
+   "p": [
+    [
+     "Cama de dos plazas",
+     68,
+     66,
+     "Amplia, con velador a cada lado."
+    ],
+    [
+     "Escritorio",
+     33,
+     59,
+     "Mesa y silla para trabajar."
+    ],
+    [
+     "Batas",
+     8,
+     30,
+     "Colgadas junto a la entrada."
+    ],
+    [
+     "Ventana al jardín",
+     42,
+     40,
+     "Entra luz natural durante el día."
+    ]
+   ]
+  }
+ },
+ "servicios": [
+  [
+   "agua",
+   "Agua caliente",
+   "Para la ducha después del viaje."
+  ],
+  [
+   "tv",
+   "Televisión por cable",
+   "En las habitaciones."
+  ],
+  [
+   "net",
+   "Internet",
+   "Para trabajar o comunicarse con casa."
+  ],
+  [
+   "reloj",
+   "Recepción las 24 horas",
+   "Llegue de noche o salga temprano."
+  ],
+  [
+   "salida",
+   "Salida a las 12:00 m.",
+   "La hora que su hotel use."
+  ],
+  [
+   "auto",
+   "Cochera",
+   "Si su hotel la tiene."
+  ]
+ ],
+ "llegada": {
+  "foto": "vista",
+  "titulo": "¿Su bus llega de noche?",
+  "texto": "La recepción atiende las 24 horas. Avise a qué hora calcula llegar para que lo esperen.",
+  "mensaje": "Voy a llegar de noche, calculo llegar a las "
+ },
+ "resenas": {
+  "titulo": "Aquí van sus reseñas de Google",
+  "texto": "Su web muestra la nota de su ficha y comentarios reales de sus huéspedes, con el nombre de quien los escribió. En este ejemplo no inventamos ninguno.",
+  "lista": []
+ },
+ "ubicacion": {
+  "titulo": "En el centro de la ciudad",
+  "texto": "Dirección, referencia y botón para llegar con Google Maps.",
+  "atencion": "Las 24 horas",
+  "cerca": [
+   [
+    "Plaza de Armas",
+    "Pocos pasos"
+   ],
+   [
+    "Terminal de buses",
+    "Unos minutos"
+   ],
+   [
+    "Mercado y bancos",
+    "A pie"
+   ]
+  ],
+  "nota": "Datos de ejemplo."
+ },
+ "hotelSub": "Un hotel de ejemplo para mostrar cómo se vería el suyo.",
+ "faq": [
+  [
+   "¿Puedo llegar de madrugada?",
+   "La atención es las 24 horas. Avise su hora aproximada para que lo esperen."
+  ],
+  [
+   "¿A qué hora debo dejar la habitación?",
+   "A las 12:00 m. (dato de ejemplo)."
+  ],
+  [
+   "¿Tienen cochera?",
+   "Aquí se indica si hay y cuánto cuesta."
+  ],
+  [
+   "¿Cómo confirmo mi reserva?",
+   "El hotel responde por WhatsApp con la disponibilidad y el precio."
+  ]
+ ],
+ "galeria": [
+  "terraza",
+  "matri",
+  "doble",
+  "edificio",
+  "calida",
+  "vista",
+  "simple",
+  "clara"
+ ],
+ "formas": {
+  "terraza": "an",
+  "edificio": "al"
+ }
+}
