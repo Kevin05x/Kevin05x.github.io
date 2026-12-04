@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Boceto Hotel Robin Chota</title>
+<meta name="theme-color" content="#46106a">
+<link rel="icon" href="{{logo}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--morado:#46106a;--morado2:#5d1a8c;--amar:#f6b81c;--tinta:#241a2d;--gris:#655c6f;--suave:#f4f2f6;--linea:#e5e0ea;--ft:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.6 'Figtree',system-ui,'Segoe UI',sans-serif}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--ft);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0}
+a{color:var(--morado2)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
+.nota{background:#fff3cf;color:#4a3800;font-size:.8rem;text-align:center;padding:7px 14px}
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{position:sticky;top:0;z-index:20;background:var(--morado);color:#fff}
+header .w{display:flex;align-items:center;gap:22px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 1.25rem var(--ft);margin-right:auto;white-space:nowrap}
+.marca img{width:44px;height:44px}
+header nav{display:flex;gap:22px}header nav a{color:#fff;text-decoration:none;font-weight:500}header nav a:hover{color:var(--amar)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;border-radius:8px;padding:11px 20px;min-height:46px;font-weight:600;text-decoration:none;background:var(--morado);color:#fff;transition:background .2s}
+.btn:hover{background:var(--morado2)}
+.btn.am{background:var(--amar);color:#2b1d00}.btn.am:hover{background:#ffc838}
+.btn.bl{background:#fff;color:var(--morado);border-color:var(--morado)}.btn.bl:hover{background:var(--suave)}
+
+.hero{background:var(--suave)}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:700;color:var(--morado)}
+.hero p.b{font-size:1.15rem;color:var(--gris);max-width:46ch;margin:18px 0 26px}
+.botones{display:flex;gap:12px;flex-wrap:wrap}
+.nota-g{margin-top:22px;color:var(--gris)}.nota-g b{color:var(--tinta)}
+figure{margin:0;position:relative}
+figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,10,30,.72);color:#fff;font-size:.74rem;padding:3px 9px;border-radius:5px}
+.hero figure img{width:100%;height:520px;object-fit:cover;border-radius:12px;object-position:70% 40%}
+
+section{padding:72px 0}
+.intro{color:var(--gris);margin-top:10px;max-width:60ch}
+
+/* reserva con llavero */
+.reserva{background:var(--morado);color:#fff}
+.reserva .w{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
+.reserva .intro{color:#e3d5ef}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+label{display:block;font-weight:600;font-size:.92rem}
+label input,label select{display:block;width:100%;margin-top:5px;background:#fff;color:var(--tinta);border:0;border-radius:8px;padding:11px 12px;min-height:46px}
+form .btn{grid-column:1/-1}
+#error{grid-column:1/-1;color:#ffd968;min-height:1.4em;font-size:.92rem}
+.llavero{justify-self:center;display:flex;flex-direction:column;align-items:center;transform-origin:50% 14px}
+.llavero svg{display:block;margin-bottom:-14px;position:relative;z-index:1}
+.placa{width:300px;background:var(--amar);color:#2b1d00;border-radius:150px 150px 34px 34px;padding:54px 26px 30px;text-align:center;position:relative;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.placa:before{content:"";position:absolute;top:18px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--morado);box-shadow:0 0 0 4px #d99d08}
+.placa img{width:66px;height:66px;margin:0 auto 10px}
+.placa .n{font:700 3.6rem/1 var(--ft)}.placa .t{font:600 1.15rem var(--ft);margin-top:10px}
+.placa .f{border-top:2px dashed rgba(43,29,0,.3);margin-top:14px;padding-top:12px;font-size:.95rem}
+.placa .tot{font-weight:600;margin-top:6px}
+.mecer{animation:mecer 1.1s ease-out}
+@keyframes mecer{0%{transform:rotate(0)}18%{transform:rotate(7deg)}40%{transform:rotate(-5deg)}62%{transform:rotate(3deg)}82%{transform:rotate(-1.2deg)}100%{transform:rotate(0)}}
+
+.habs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:32px}
+.hab{display:flex;flex-direction:column;gap:10px}
+.hab figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.hab p{color:var(--gris)}
+.precio{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--linea);padding-top:12px;flex-wrap:wrap}
+.precio b{font:700 1.5rem var(--ft);color:var(--morado)}.precio small{display:block;color:var(--gris);font-size:.8rem;line-height:1.2}
+
+.serv{background:var(--suave)}
+.serv ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.serv li{border-top:2px solid var(--linea);padding:16px 0}.serv li b{display:block;font:600 1.15rem var(--ft)}.serv li span{color:var(--gris)}
+
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;grid-auto-rows:200px}
+.galeria button{border:0;padding:0;background:none;border-radius:10px;overflow:hidden}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.galeria button:hover img{transform:scale(1.05)}
+.galeria .g2{grid-column:span 2}.galeria .a2{grid-row:span 2}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,960px);color:#fff}
+dialog::backdrop{background:rgba(18,8,28,.92)}
+dialog img{max-height:78vh;margin:0 auto;border-radius:8px}
+.ctr{display:flex;justify-content:center;gap:10px;margin-top:12px}
+
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}
+blockquote{margin:0;border-left:4px solid var(--amar);padding-left:16px}
+blockquote p{font-size:1.05rem}blockquote footer{color:var(--gris);font-size:.88rem;margin-top:10px}
+
+.llegar .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.llegar{background:var(--suave)}
+.llegar dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:22px 0 26px}.llegar dt{color:var(--gris)}.llegar dd{margin:0;font-weight:600}
+.llegar figure img{width:100%;border-radius:10px}
+footer.pie{background:var(--tinta);color:#d9d0e0;padding:34px 0 96px;font-size:.92rem}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#1fa855;color:#fff;border-radius:99px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+@media(max-width:900px){
+header nav{display:none}
+.hero .w,.reserva .w,.llegar .w{grid-template-columns:minmax(0,1fr);gap:32px}
+.hero figure img{height:380px}
+.habs{grid-template-columns:1fr}
+.serv ul{grid-template-columns:1fr 1fr}
+.galeria{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+.res{grid-template-columns:1fr 1fr}
+section{padding:52px 0}}
+@media(max-width:560px){form,.res,.serv ul{grid-template-columns:minmax(0,1fr)}header .btn{padding:8px 12px;min-height:40px}.marca{font-size:1.05rem}.marca img{width:36px;height:36px}header .w{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="nota">Boceto de propuesta preparado por Kevin Huamán para Hotel Robin. Los precios y los tipos de habitación son de ejemplo.</div>
+<header><div class="w">
+ <a class="marca" href="#inicio"><img src="{{logo}}" alt="">Hotel Robin</a>
+ <nav aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#servicios">Servicios</a><a href="#fotos">Fotos</a><a href="#llegar">Cómo llegar</a></nav>
+ <a class="btn am" href="#reservar">Reservar</a>
+</div></header>
+<main id="inicio">
+<div class="hero"><div class="w">
+ <div>
+  <h1>Su habitación a una cuadra de la plaza de Chota</h1>
+  <p class="b">Agua caliente, televisión por cable e internet, con atención las 24 horas en Jr. 30 de Agosto 413.</p>
+  <div class="botones"><a class="btn" href="#reservar">Reservar una habitación</a><a class="btn bl" href="#habitaciones">Ver habitaciones</a></div>
+  <p class="nota-g"><b>4,0 de 5</b> en Google, con 31 reseñas.</p>
+ </div>
+ <figure><img src="{{letrero}}" alt="Fachada del Hotel Robin con su letrero amarillo"><figcaption>Foto referencial</figcaption></figure>
+</div></div>
+
+<section class="reserva" id="reservar"><div class="w">
+ <div>
+  <h2>Pida su habitación en un minuto</h2>
+  <p class="intro">Elija las fechas y envíe el pedido por WhatsApp. El hotel le confirma disponibilidad y precio.</p>
+  <form id="f" novalidate>
+   <label>Llegada<input type="date" name="in" required></label>
+   <label>Salida<input type="date" name="out" required></label>
+   <label>Habitación<select name="hab"><option value="s">Simple</option><option value="m" selected>Matrimonial</option><option value="d">Doble, dos camas</option></select></label>
+   <label>Huéspedes<select name="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+   <label style="grid-column:1/-1">Su nombre<input name="nombre" autocomplete="name" placeholder="Como figura en su DNI"></label>
+   <p id="error" role="alert"></p>
+   <button class="btn am" type="submit">Enviar pedido por WhatsApp</button>
+  </form>
+ </div>
+ <div class="llavero" id="llavero" aria-live="polite">
+  <svg width="90" height="92" viewBox="0 0 90 92" aria-hidden="true"><circle cx="45" cy="30" r="25" fill="none" stroke="#d8d3de" stroke-width="7"/><path d="M45 55v34" stroke="#d8d3de" stroke-width="6"/></svg>
+  <div class="placa"><img src="{{logo}}" alt=""><div class="n" id="kn">1</div><div id="kl">noche</div><div class="t" id="kt">Matrimonial</div><div class="f" id="kf"></div><div class="tot" id="kp"></div></div>
+ </div>
+</div></section>
+
+<section id="habitaciones"><div class="w">
+ <h2>Habitaciones</h2>
+ <p class="intro">Fotos del hotel. Los nombres y precios se ajustan a lo que usted indique.</p>
+ <div class="habs">
+  <article class="hab"><figure><img src="{{simple}}" alt="Habitación con cama de una plaza"><figcaption>Foto referencial</figcaption></figure><h3>Simple</h3><p>Una cama, ropero de madera y baño privado. Para quien viaja solo.</p><div class="precio"><div><b>S/ 40</b><small>por noche, de ejemplo</small></div><button class="btn bl" type="button" data-hab="s" data-pax="1">Elegir simple</button></div></article>
+  <article class="hab"><figure><img src="{{matri}}" alt="Habitación con cama de dos plazas, velador y televisor"><figcaption>Foto referencial</figcaption></figure><h3>Matrimonial</h3><p>Cama de dos plazas, televisión y mesa para trabajar.</p><div class="precio"><div><b>S/ 55</b><small>por noche, de ejemplo</small></div><button class="btn bl" type="button" data-hab="m" data-pax="2">Elegir matrimonial</button></div></article>
+  <article class="hab"><figure><img src="{{doble1}}" alt="Habitación con dos camas y escritorio"><figcaption>Foto referencial</figcaption></figure><h3>Doble, dos camas</h3><p>Dos camas para compañeros de viaje o familias pequeñas.</p><div class="precio"><div><b>S/ 70</b><small>por noche, de ejemplo</small></div><button class="btn bl" type="button" data-hab="d" data-pax="2">Elegir doble</button></div></article>
+ </div>
+</div></section>
+
+<section class="serv" id="servicios"><div class="w">
+ <h2>Lo que encuentra en el hotel</h2>
+ <ul>
+  <li><b>Agua caliente</b><span>En las habitaciones.</span></li>
+  <li><b>Internet</b><span>Para trabajar o hablar con su familia.</span></li>
+  <li><b>Televisión por cable</b><span>En las habitaciones.</span></li>
+  <li><b>Atención las 24 horas</b><span>Para llegadas de noche.</span></li>
+  <li><b>Salida a las 12:00 m.</b><span>Hora publicada en Google.</span></li>
+  <li><b>Cochera</b><span>Consulte disponibilidad y costo.</span></li>
+ </ul>
+</div></section>
+
+<section id="fotos"><div class="w">
+ <h2>Conozca el hotel antes de llegar</h2>
+ <div class="galeria" id="gal">
+  <button type="button" class="g2 a2"><img src="{{doble2}}" alt="Habitación doble con dos camas"></button>
+  <button type="button" class="a2"><img src="{{tv}}" alt="Habitación con televisor"></button>
+  <button type="button" class="a2"><img src="{{letrero}}" alt="Letrero del Hotel Robin"></button>
+  <button type="button" class="g2"><img src="{{atardecer}}" alt="Edificio del hotel al atardecer" style="object-position:center 25%"></button>
+  <button type="button"><img src="{{matri}}" alt="Habitación matrimonial"></button>
+  <button type="button"><img src="{{simple}}" alt="Habitación simple"></button>
+ </div>
+ <p class="intro">Fotos referenciales publicadas por el propio hotel.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2>Lo que dicen sus huéspedes</h2>
+ <div class="res">
+  <blockquote><p>“Limpio, a 1 una cdra de la plaza, precio Excelente”</p><footer>coco Puente, reseña de Google</footer></blockquote>
+  <blockquote><p>“Muy buena atención, recomendado.”</p><footer>Yudith Diaz Villalobos, reseña de Google</footer></blockquote>
+  <blockquote><p>“La habitación tiene todos los servicios y el precio es muy cómodo”</p><footer>Andree Cubas Paucar, reseña de Google</footer></blockquote>
+  <blockquote><p>“Es un buen hotel da muy buen servicio buena ubicación”</p><footer>Sergio Diaz ruiz, reseña de Google</footer></blockquote>
+ </div>
+</div></section>
+
+<section class="llegar" id="llegar"><div class="w">
+ <div>
+  <h2>Cómo llegar</h2>
+  <dl><dt>Dirección</dt><dd>Jr. 30 de Agosto 413, Chota</dd><dt>Referencia</dt><dd>A una cuadra de la plaza</dd><dt>Celular</dt><dd><a href="tel:+51976997603">976 997 603</a></dd><dt>Atención</dt><dd>Las 24 horas</dd></dl>
+  <div class="botones"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+ROBIN+Chota&query_place_id=ChIJwRiQPDyfs5ER0D81njvblzo">Abrir en Google Maps</a><a class="btn bl" target="_blank" rel="noopener" href="https://wa.me/51976997603?text=Hola%2C%20Hotel%20Robin.%20%C2%BFC%C3%B3mo%20llego%20al%20hotel%3F">Preguntar por WhatsApp</a></div>
+ </div>
+ <figure><img src="{{atardecer}}" alt="Fachada del Hotel Robin al atardecer"><figcaption>Foto referencial</figcaption></figure>
+</div></section>
+</main>
+<footer class="pie"><div class="w">Hotel Robin, Jr. 30 de Agosto 413, Chota, Cajamarca. Boceto de propuesta, no es el sitio oficial. Los datos del formulario no se guardan: solo se escriben en su mensaje de WhatsApp.</div></footer>
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/51976997603?text=Hola%2C%20Hotel%20Robin.%20Quisiera%20consultar%20por%20una%20habitaci%C3%B3n.">WhatsApp</a>
+<dialog id="lb" aria-label="Foto ampliada"><img id="lbi" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><div class="ctr"><button class="btn bl" type="button" data-l="-1">Anterior</button><button class="btn bl" type="button" data-l="1">Siguiente</button><button class="btn am" type="button" data-l="0">Cerrar</button></div></dialog>
+<script>
+(function(){
+var f=document.getElementById("f"),E=f.elements,H={s:["Simple",40],m:["Matrimonial",55],d:["Doble, dos camas",70]};
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fch(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function corta(s){return fch(s).toLocaleDateString("es-PE",{weekday:"short",day:"numeric",month:"short"}).replace(/[.,]/g,"")}
+function noches(){if(!E.in.value||!E.out.value)return 0;return Math.round((fch(E.out.value)-fch(E.in.value))/864e5)}
+var hoy=new Date(),man=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+1);
+E.in.value=E.in.min=iso(hoy);E.out.value=iso(man);E.out.min=iso(man);
+var llv=document.getElementById("llavero");
+function pinta(mueve){var n=noches(),h=H[E.hab.value];
+ kn.textContent=n>0?n:"?";kl.textContent=n===1?"noche":"noches";kt.textContent=h[0];
+ kf.textContent=n>0?corta(E.in.value)+" al "+corta(E.out.value):"Revise las fechas";
+ kp.textContent=n>0?"Aprox. S/ "+n*h[1]+" (de ejemplo)":"";
+ if(mueve){llv.classList.remove("mecer");void llv.offsetWidth;llv.classList.add("mecer")}}
+f.addEventListener("change",function(e){if(e.target===E.in&&E.in.value){var d=fch(E.in.value);d.setDate(d.getDate()+1);E.out.min=iso(d);if(noches()<1)E.out.value=iso(d)}document.getElementById("error").textContent="";pinta(true)});
+f.addEventListener("submit",function(e){e.preventDefault();var n=noches(),er=document.getElementById("error");
+ if(!E.in.value||!E.out.value||n<1){er.textContent="La salida debe ser al menos un día después de la llegada.";return}
+ if(E.in.value<E.in.min){er.textContent="La llegada no puede ser una fecha pasada.";return}
+ var t="Hola, Hotel Robin. Quisiera reservar:\nHabitación: "+H[E.hab.value][0]+"\nHuéspedes: "+E.pax.value+"\nLlegada: "+corta(E.in.value)+"\nSalida: "+corta(E.out.value)+" ("+n+(n===1?" noche":" noches")+")"+(E.nombre.value.trim()?"\nNombre: "+E.nombre.value.trim():"")+"\n¿Tienen disponibilidad y cuál es el precio?";
+ er.textContent="";window.open("https://wa.me/51976997603?text="+encodeURIComponent(t),"_blank","noopener")});
+document.querySelectorAll("[data-hab]").forEach(function(b){b.addEventListener("click",function(){E.hab.value=b.dataset.hab;E.pax.value=b.dataset.pax;document.getElementById("reservar").scrollIntoView();setTimeout(function(){pinta(true)},450)})});
+var fotos=[].slice.call(document.querySelectorAll("#gal img")),i=0,lb=document.getElementById("lb");
+function ver(k){i=(k+fotos.length)%fotos.length;lbi.src=fotos[i].src;lbi.alt=fotos[i].alt}
+fotos.forEach(function(im,k){im.parentNode.addEventListener("click",function(){ver(k);lb.showModal()})});
+lb.addEventListener("click",function(e){var d=e.target.dataset.l;if(e.target===lb||d==="0")lb.close();else if(d)ver(i+ +d)});
+lb.addEventListener("keydown",function(e){if(e.key==="ArrowRight")ver(i+1);if(e.key==="ArrowLeft")ver(i-1)});
+pinta(false);setTimeout(function(){var o=new IntersectionObserver(function(a){if(a[0].isIntersecting){pinta(true);o.disconnect()}},{threshold:.5});o.observe(llv)},300);
+})();
+</script>
+</body>
+</html>
