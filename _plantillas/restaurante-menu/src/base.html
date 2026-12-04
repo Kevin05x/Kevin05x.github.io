@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Boceto El Avispa Juane Moyobamba</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="nota">Boceto de propuesta preparado por Kevin Huamán para El Avispa Juane · el menú y los precios son los del viernes 4 de diciembre; lo marcado como "de ejemplo" o "por confirmar" falta validar con el restaurante.</div>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="#inicio">El Avispa Juane</a>
+    <nav aria-label="Secciones"><a href="#menu">Menú de hoy</a><a href="#cocina">Fotos</a><a href="#regional">Comida regional</a><a href="#reservar">Reservar</a><a href="#ubicacion">Ubicación</a></nav>
+    <a class="btn oro chico" data-wa="Hola, quisiera hacer una consulta." href="#">WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="portada">
+  <div class="fondo" style="background-image:url({{fondo}})"></div>
+  <div class="velo"></div>
+  <div class="sombra" style="background-image:url({{sombra}})"></div>
+  <div class="ancho">
+    <div>
+      <img class="letrero" src="{{logo}}" alt="El Avispa Juane, restaurante típico, comida regional y criolla" width="720" height="404">
+      <h1>Almuerzo regional y criollo en Moyobamba</h1>
+      <p class="baja" id="resumen">Vea el menú del día con sus precios y haga su pedido por WhatsApp: en mesa, para llevar o delivery.</p>
+      <div class="acciones">
+        <a class="btn oro" href="#menu">Ver el menú de hoy</a>
+        <a class="btn linea" href="#reservar">Reservar mesa</a>
+      </div>
+      <p class="estado" id="estado"><i></i><span>Atención de 7:30 a. m. a 4:30 p. m.</span></p>
+    </div>
+    <div class="mesa" id="mesa" aria-label="Platos del restaurante">
+      <div class="etiqueta" aria-live="off"><b id="etiNombre"></b><span id="etiDato"></span></div>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="ancho">
+    <div class="cab">
+      <div><h2 id="menuTitulo">Menú del día</h2><p id="menuFecha"></p></div>
+      <div class="seg" role="group" aria-label="Precios para" id="precioPara">
+        <button type="button" data-modo="mesa" aria-pressed="true">En mesa</button>
+        <button type="button" data-modo="llevar" aria-pressed="false">Para llevar</button>
+      </div>
+    </div>
+    <div class="menu-grid">
+      <div>
+        <h3>1. Elija su entrada</h3>
+        <div class="entradas" id="entradas"></div>
+        <h3 style="margin-bottom:10px">2. Agregue sus platos de fondo</h3>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar platos"></div>
+        <ul class="platos" id="platos"></ul>
+        <p class="letra-chica">Que la entrada vaya incluida con el plato es un dato de ejemplo, por confirmar. Las fotos son referenciales, tomadas de las piezas del restaurante.</p>
+      </div>
+      <aside class="comanda" id="comanda" aria-label="Su pedido">
+        <h3>Su pedido</h3>
+        <ul class="lineas" id="lineas"></ul>
+        <div class="total"><span>Total</span><span id="total">S/ 0</span></div>
+        <div class="seg" role="group" aria-label="Cómo lo quiere" id="entrega">
+          <button type="button" data-e="mesa" aria-pressed="true">En mesa</button>
+          <button type="button" data-e="llevar" aria-pressed="false">Recojo</button>
+          <button type="button" data-e="delivery" aria-pressed="false">Delivery</button>
+        </div>
+        <form id="formPedido" novalidate>
+          <label class="campo">Su nombre<input id="pNombre" autocomplete="name"></label>
+          <label class="campo" id="campoDir" hidden>Dirección de entrega<input id="pDir" autocomplete="street-address"></label>
+          <label class="campo">Hora aproximada<input id="pHora" type="time"></label>
+          <label class="campo">Forma de pago<select id="pPago"><option>Yape</option><option>Plin</option><option>Efectivo</option></select></label>
+          <p class="aviso" id="avisoPedido" role="alert" hidden></p>
+          <button class="btn verde" type="submit">Enviar pedido por WhatsApp</button>
+        </form>
+        <p class="letra-chica" id="notaEnvio">El restaurante confirma su pedido por WhatsApp.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="cocina" id="cocina">
+  <div class="ancho">
+    <div class="cab"><div><h2>Así se sirve en la casa</h2><p>Fotos de platos del restaurante. Toque una para verla más grande.</p></div></div>
+    <div class="vitrina" id="vitrina"></div>
+  </div>
+</section>
+
+<section id="regional">
+  <div class="ancho dos">
+    <div>
+      <h2>Comida de la selva</h2>
+      <p style="color:var(--gris);margin-top:8px">Especialidades que visitantes del restaurante mencionan en internet. Disponibilidad y precio por confirmar.</p>
+      <ul class="regional" id="listaRegional"></ul>
+    </div>
+    <div class="encargo">
+      <img src="{{logo}}" alt="" width="720" height="404">
+      <h2 style="font-size:1.9rem">Juanes por encargo</h2>
+      <p style="margin-top:6px">Para la familia, un cumpleaños o la oficina. Indique cuántos y para cuándo.</p>
+      <div class="cuantos"><button type="button" id="menos" aria-label="Un juane menos">−</button><output id="nJuanes" aria-live="polite">6</output><button type="button" id="masJ" aria-label="Un juane más">+</button><span>juanes de pollo</span></div>
+      <label class="campo">Para el día<input type="date" id="jFecha"></label>
+      <p class="aviso" id="avisoJ" role="alert" hidden style="color:#ffe27a"></p>
+      <button class="btn oro" type="button" id="pedirJ">Consultar mi encargo</button>
+      <p class="letra-chica">Ejemplo: pedir con un día de anticipación. Precio y condiciones los confirma el restaurante.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reservar" id="reservar">
+  <div class="ancho">
+    <div class="cab"><div><h2>Reserve su mesa</h2><p>La reserva llega al WhatsApp del restaurante y queda confirmada cuando le respondan.</p></div></div>
+    <form class="forma" id="formReserva" novalidate>
+      <label class="campo">Día<input type="date" id="rFecha"></label>
+      <label class="campo">Hora<select id="rHora"></select></label>
+      <label class="campo">Personas<input type="number" id="rPers" min="1" max="60" value="4" inputmode="numeric"></label>
+      <label class="campo">Su nombre<input id="rNombre" autocomplete="name"></label>
+      <label class="campo doble">Algo que debamos saber (opcional)<input id="rNota" placeholder="Cumpleaños, silla para bebé…"></label>
+      <button class="btn verde" type="submit">Pedir reserva por WhatsApp</button>
+      <p class="aviso" id="avisoR" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="ancho dos">
+    <div>
+      <h2>Cómo llegar</h2>
+      <ul class="datos">
+        <li><small>Dirección</small><b>Jr. Alonso de Alvarado, Moyobamba</b></li>
+        <li><small>Delivery y reservaciones</small><b><a href="tel:+51942024644">942 024 644</a> y <a href="tel:+51942024535">942 024 535</a></b></li>
+        <li><small>Pagos</small><b>Yape, Plin y efectivo</b> <small>Efectivo: por confirmar.</small></li>
+        <li><small>Facebook</small><b><a href="https://www.facebook.com/elavispajuane/" target="_blank" rel="noopener">El Avispa Juane Restaurant</a></b></li>
+      </ul>
+      <a class="btn verde" href="https://www.google.com/maps/search/?api=1&query=El+Avispa+Juane+Moyobamba&query_place_id=ChIJPQT3jKs7t5ERboNRnPzID50" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+    <div>
+      <table class="horario"><caption>Horario de atención</caption><tbody id="horario"></tbody></table>
+      <p class="letra-chica">Según la ficha del restaurante en Google Maps.</p>
+    </div>
+  </div>
+</section>
+
+<section class="duenio" id="duenio">
+  <div class="ancho">
+    <div class="cab"><div><h2>Para el restaurante: cambie el menú del día</h2><p>Cambie precios o marque lo que se agotó. La web se actualiza y el texto para su estado de WhatsApp sale listo. En esta demostración los cambios se ven solo en este equipo.</p></div></div>
+    <div class="editor">
+      <div class="tabla-ed" id="editor"></div>
+      <div class="panel-ed">
+        <label class="campo">Entrada 1<input id="e1"></label>
+        <label class="campo">Entrada 2<input id="e2"></label>
+        <button class="btn verde" type="button" id="aplicar">Actualizar la web</button>
+        <label class="campo" style="margin-top:14px">Menú listo para compartir<textarea id="textoMenu" readonly></textarea></label>
+        <button class="btn oro" type="button" id="copiar">Copiar menú</button>
+        <p class="ok" id="okEd" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho"><b>El Avispa Juane</b>Restaurante típico, comida regional y criolla. Jr. Alonso de Alvarado, Moyobamba.<br>Boceto de propuesta: no es la página oficial del restaurante.</div>
+</footer>
+<a class="btn oro flotante" id="flotante" href="#comanda"><span id="flotN"></span><span id="flotT"></span></a>
+<dialog id="visor" aria-label="Foto ampliada"><img id="visorImg" alt=""><div class="pie"><b id="visorTxt"></b><button class="btn verde chico" type="button" id="cerrar">Cerrar</button></div></dialog>
+<script>/*JS*/</script>
+</body>
+</html>
