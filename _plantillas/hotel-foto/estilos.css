@@ -175,7 +175,6 @@ dialog::backdrop{background:rgba(10,11,20,.95)}dialog img{max-height:80vh;margin
 .hamb span,.hamb span:before,.hamb span:after{content:"";position:absolute;left:10px;width:24px;height:2px;background:currentColor}.hamb span{top:21px}.hamb span:before{left:0;top:-8px}.hamb span:after{left:0;top:8px}
 .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--noche);color:#fff;padding:8px 20px 16px;display:none}.menu.abierto{display:flex}.menu a{padding:12px 0;font-size:1.15rem}
 .hero{margin-top:-70px;height:max(560px,86vh);max-height:780px}
-.diapo:first-child img{object-position:30% 50%}
 .hero:after{background:linear-gradient(0deg,rgba(14,15,28,.9) 0,rgba(14,15,28,.65) 36%,rgba(14,15,28,0) 66%),linear-gradient(180deg,rgba(14,15,28,.4),transparent 22%)}
 .titular{left:20px;right:20px;top:auto;bottom:112px;transform:none;width:auto}
 .titular p{font-size:1.1rem;margin:12px 0 20px}.titular .clara{display:none}
@@ -189,7 +188,7 @@ body.arriba .wa{opacity:0;pointer-events:none}
 .mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}.mosaico button{grid-column:span 1}.mosaico button.an{grid-column:span 2;grid-row:span 2}.mosaico button.al{grid-row:span 4}
 }
 @media(max-width:600px){
-.marca{font-size:1.1rem}.marca img{width:38px;height:38px}.marca small{display:none}
+.marca{font-size:1.1rem;min-width:0;gap:8px}.marca img{width:34px;height:34px;flex:none}.marca small{display:none}.marca span{overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.05;font-size:1rem}
 .servi,.citas,.campos,.elige{grid-template-columns:minmax(0,1fr)}
 .elige button{display:grid;grid-template-columns:110px 1fr;align-content:center;padding:0}.elige img{grid-row:span 2;height:100%;margin:0}.elige b{align-self:end;padding-top:8px}.elige small{padding-bottom:8px}
 .pie .w{grid-template-columns:1fr 1fr}.barra label{padding:12px 10px}.barra .boton{padding:0 12px}.pie .w>div:first-child{grid-column:1/-1}

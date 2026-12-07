@@ -1,0 +1,298 @@
+{
+ "titulo": "Boceto Gran Hotel Palmeras Jaén",
+ "nota": "Boceto de propuesta preparado por Kevin Huamán para Gran Hotel Palmeras · Los precios y los tipos de habitación son de ejemplo; el logo es provisional",
+ "nombre": "Gran Hotel Palmeras",
+ "lugar": "Jaén, Cajamarca",
+ "ciudad": "Jaén",
+ "dir": "Av. Pakamuros 302",
+ "wa": "51956987196",
+ "tel": "956 987 196",
+ "horario": "Recepción las 24 horas",
+ "aviso": "Boceto de propuesta, no es el sitio oficial. El formulario no guarda datos: solo prepara un mensaje de WhatsApp.",
+ "saludo": "Hola, Gran Hotel Palmeras.",
+ "ref": "Foto referencial",
+ "creditoFotos": "Fotos referenciales del hotel, publicadas en sus fichas de reserva en línea.",
+ "mapa": "https://www.google.com/maps/search/?api=1&query=Gran+Hotel+Palmeras+Jaen&query_place_id=ChIJFQ0bKXv7tJERvyxYX1MFZoo",
+ "logo": "logo.svg",
+ "colores": {
+  "vino": "#123a6b",
+  "vino2": "#0c2a50",
+  "ambar": "#f0b24a",
+  "noche": "#0a1a33"
+ },
+ "fotos": {
+  "fachada": [
+   "fachada.webp",
+   "Fachada blanca con ventanales azules del Gran Hotel Palmeras"
+  ],
+  "doble": [
+   "doble.webp",
+   "Habitación con cama, mesa junto al ventanal y vista a los cerros"
+  ],
+  "matri": [
+   "matri.webp",
+   "Habitación con cama de madera, televisor y ventanal"
+  ],
+  "simple": [
+   "simple.webp",
+   "Habitación con una cama, escritorio y ventanal con vista a los cerros"
+  ]
+ },
+ "lema": "Habitaciones con ventanales y vista a los cerros, en la Av. Pakamuros de Jaén.",
+ "diapos": [
+  [
+   "doble",
+   "Habitación con vista a los cerros",
+   "50% 12%"
+  ],
+  [
+   "fachada",
+   "Nuestro hotel en la Av. Pakamuros",
+   "50% 62%"
+  ],
+  [
+   "matri",
+   "Habitación matrimonial"
+  ],
+  [
+   "simple",
+   "Habitación individual"
+  ]
+ ],
+ "intro": {
+  "titulo": "Llegue, deje la maleta y descanse en Jaén",
+  "texto": "Gran Hotel Palmeras recibe a quienes viajan a Jaén por trabajo, negocios, estudios o visita familiar. Está en la Av. Pakamuros 302 y la recepción atiende a toda hora.",
+  "datos": [
+   [
+    "Ubicación",
+    "Av. Pakamuros 302"
+   ],
+   [
+    "Recepción",
+    "Las 24 horas"
+   ],
+   [
+    "En la habitación",
+    "TV, baño privado y Wi-Fi"
+   ],
+   [
+    "Reseñas en Google",
+    "4,0 de 5"
+   ]
+  ],
+  "foto": "fachada"
+ },
+ "habitaciones": {
+  "s": {
+   "n": "Individual",
+   "p": 70,
+   "pax": 1,
+   "f": [
+    "simple"
+   ],
+   "t": "Para quien viaja solo por trabajo o trámites.",
+   "d": "Una cama, escritorio con silla y un ventanal con vista a los cerros para descansar después del viaje.",
+   "l": [
+    "Una cama",
+    "Escritorio con silla",
+    "Televisor con cable",
+    "Baño privado",
+    "Wi-Fi"
+   ]
+  },
+  "m": {
+   "n": "Matrimonial",
+   "p": 100,
+   "pax": 2,
+   "f": [
+    "matri"
+   ],
+   "t": "Cama amplia, televisor y ventanal.",
+   "d": "Para dos personas, con cabecera de madera, frigobar, mesa junto a la ventana y televisor en la pared.",
+   "l": [
+    "Cama matrimonial",
+    "Frigobar",
+    "Televisor con cable",
+    "Baño privado",
+    "Wi-Fi"
+   ]
+  },
+  "d": {
+   "n": "Doble con vista",
+   "p": 130,
+   "pax": 3,
+   "f": [
+    "doble"
+   ],
+   "t": "Para compañeros de viaje o familia.",
+   "d": "Habitación luminosa con mesa y silla junto al ventanal, y vista a los cerros de Jaén.",
+   "l": [
+    "Mesa y silla",
+    "Ventanal con vista",
+    "Televisor con cable",
+    "Baño privado",
+    "Wi-Fi"
+   ]
+  }
+ },
+ "habIntro": "Tipos, capacidades y precios de ejemplo; el hotel los confirma. Las fotos son referenciales: la habitación exacta se confirma al reservar.",
+ "visita": {
+  "d": {
+   "img": "doble",
+   "n": "Habitación con vista",
+   "p": [
+    [
+     "Ventanal",
+     68,
+     26,
+     "Vista a los cerros y a la ciudad, con cortinas para regular la luz."
+    ],
+    [
+     "Mesa y silla",
+     50,
+     55,
+     "Un rincón junto a la ventana para trabajar o tomar algo."
+    ],
+    [
+     "Televisor",
+     23,
+     17,
+     "En la pared, con ventilador al lado."
+    ],
+    [
+     "Cama",
+     42,
+     80,
+     "Con toalla lista sobre la cama, como se ve en la foto."
+    ]
+   ]
+  },
+  "m": {
+   "img": "matri",
+   "n": "Habitación matrimonial",
+   "p": [
+    [
+     "Televisor",
+     16,
+     17,
+     "Fijo en la pared, frente a la cama."
+    ],
+    [
+     "Frigobar",
+     41,
+     56,
+     "Para guardar bebidas y algo de comer."
+    ],
+    [
+     "Mesa y silla",
+     54,
+     55,
+     "Junto al ventanal, para sus cosas o una conversación."
+    ],
+    [
+     "Cabecera de madera",
+     81,
+     66,
+     "Cama amplia con ropa de cama blanca."
+    ]
+   ]
+  }
+ },
+ "servicios": [
+  [
+   "net",
+   "Wi-Fi gratis",
+   "En todo el alojamiento."
+  ],
+  [
+   "reloj",
+   "Recepción las 24 horas",
+   "Llegue de noche o salga temprano."
+  ],
+  [
+   "auto",
+   "Estacionamiento",
+   "Publicado como gratuito. Consulte disponibilidad."
+  ],
+  [
+   "tv",
+   "Televisor con cable",
+   "En las habitaciones."
+  ],
+  [
+   "agua",
+   "Baño privado",
+   "Con ducha y artículos de aseo."
+  ],
+  [
+   "salida",
+   "Traslado al aeropuerto",
+   "Consulte si tiene costo y cómo coordinarlo."
+  ]
+ ],
+ "llegada": {
+  "foto": "matri",
+  "titulo": "¿Su bus o su vuelo llegan de noche?",
+  "texto": "La recepción atiende las 24 horas. Avise a qué hora calcula llegar para que lo esperen.",
+  "mensaje": "Voy a llegar de noche a Jaén, calculo llegar a las "
+ },
+ "resenas": {
+  "titulo": "Lo que dicen los huéspedes",
+  "nota": "4,0",
+  "estrellas": "★★★★☆",
+  "texto": "Promedio de 31 reseñas en Google. Aquí irán comentarios reales con el nombre de quien los escribió; en este boceto no inventamos ninguno.",
+  "lista": []
+ },
+ "ubicacion": {
+  "titulo": "En la Av. Pakamuros, en Jaén",
+  "texto": "Para hacer sus trámites y visitas con facilidad.",
+  "atencion": "Las 24 horas",
+  "cerca": [
+   [
+    "Centro de Jaén",
+    "Unos 10 minutos a pie"
+   ],
+   [
+    "Aeropuerto de Jaén",
+    "Unos 18 km"
+   ],
+   [
+    "Terminal de buses",
+    "Por confirmar"
+   ]
+  ],
+  "nota": "Distancias referenciales. Confirme antes de salir."
+ },
+ "hotelSub": "Con recepción a toda hora y habitaciones con vista a los cerros.",
+ "faq": [
+  [
+   "¿Puedo llegar de madrugada?",
+   "La recepción atiende las 24 horas. Avise su hora aproximada para que lo esperen."
+  ],
+  [
+   "¿A qué hora debo dejar la habitación?",
+   "La hora exacta la confirma el hotel: en las fichas públicas figura entre las 12:00 y las 13:30."
+  ],
+  [
+   "¿Tienen estacionamiento?",
+   "Las fichas públicas lo indican como gratuito. Consulte la disponibilidad antes de llegar."
+  ],
+  [
+   "¿Hay Wi-Fi y televisión?",
+   "Sí, el hotel publica Wi-Fi gratis y televisor con cable en las habitaciones."
+  ],
+  [
+   "¿Cómo confirmo mi reserva?",
+   "El hotel responde por WhatsApp con la disponibilidad y el precio."
+  ]
+ ],
+ "galeria": [
+  "fachada",
+  "doble",
+  "matri",
+  "simple"
+ ],
+ "formas": {
+  "fachada": "al"
+ }
+}

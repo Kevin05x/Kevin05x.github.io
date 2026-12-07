@@ -42,7 +42,7 @@ function ubic(){var u=C.ubicacion;return'<section class="bloque"><div class="w l
 
 var P={};
 P.inicio=function(){var I=C.intro;
- return'<section class="hero" aria-label="'+C.nombre+'">'+DIAPOS.map(function(d,i){return'<div class="diapo'+(i?"":" activa")+'">'+img(d[0])+'</div>'}).join("")+
+ return'<section class="hero" aria-label="'+C.nombre+'">'+DIAPOS.map(function(d,i){return'<div class="diapo'+(i?"":" activa")+'">'+img(d[0],d[2]?' style="object-position:'+d[2]+'"':"")+'</div>'}).join("")+
  '<div class="titular"><h1>'+C.nombre+'</h1><p>'+C.lema+'</p><div class="botones"><a class="boton" href="#reservar">Reservar habitación</a><a class="boton clara" href="#habitaciones">Ver habitaciones</a></div></div>'+
  '<div class="guia">'+DIAPOS.map(function(d,i){return'<button type="button" data-d="'+i+'" aria-current="'+!i+'" aria-label="'+d[1]+'"></button>'}).join("")+'<span id="pie-d">'+DIAPOS[0][1]+'</span></div></section>'+
  '<div class="barra w"><form id="barra">'+campoFecha()+'<label>Habitación<select data-r="hab">'+["s","m","d"].map(function(k){return'<option value="'+k+'"'+(k===R.hab?" selected":"")+'>'+HAB[k].n+'</option>'}).join("")+'</select></label><button class="boton" type="submit">Consultar disponibilidad</button></form></div>'+
