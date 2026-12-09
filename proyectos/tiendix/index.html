@@ -3,347 +3,544 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tiendix: cómo se construyó una app de ventas para bodegas y boticas | Kuntek</title>
-<meta name="description" content="Tiendix es una app Android para bodegas, tiendas y boticas: ventas, caja por turno, fiado, inventario y reportes, con cuenta propia para cada vendedor. Así se construyó. Kuntek, Cajamarca.">
-<meta name="theme-color" content="#08090b">
+<title>Tiendix: app de ventas, caja e inventario para bodegas, tiendas y boticas | Kuntek</title>
+<meta name="description" content="Tiendix es una app Android para bodegas, tiendas y boticas: vende con código de barras, cobra con Yape, cierra la caja de cada turno, controla fiados, stock y vencimientos, y mira cuánto ganaste. Funciona sin señal. Prueba una semana gratis.">
+<meta name="theme-color" content="#FFF6EC">
 <link rel="canonical" href="https://kevin05x.github.io/proyectos/tiendix/">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{--negro:#08090b;--grafito:#101217;--grafito-2:#161922;--linea:#232833;--texto:#eef1f5;--texto-2:#a9b2bf;--azul:#2f5cf0;--azul-hover:#4a72ff;--azul-claro:#8fb0ff;
-  --tinta:#1d2440;--naranja:#ff7a45;--crema:#fff6ec;--menta:#3cc8a0;
-  --titulo:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
+:root{--tinta:#1D2440;--naranja:#FF7A45;--naranja-os:#C2490F;--durazno:#FFB089;--menta:#3CC8A0;--crema:#FFF6EC;--crema-2:#FFECD9;--blanco:#FFFCF8;--texto:#1D2440;--texto-2:#4d5578;--linea:#EBD9C4;
+  --titulo:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;--body:"Figtree","Segoe UI",Roboto,Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--negro);color:var(--texto);font:400 18px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,video{max-width:100%;display:block}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--crema);color:var(--texto);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,svg{max-width:100%;display:block}
 a{color:inherit}
-a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:2px solid var(--azul-claro);outline-offset:4px;border-radius:4px}
-h1,h2,h3{margin:0;font-family:var(--titulo);text-wrap:balance;letter-spacing:-.02em}
+h1,h2,h3{margin:0;font-family:var(--titulo);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
-.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.in{max-width:1200px;margin:0 auto}
-.eti{font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--azul-claro)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:6px;text-decoration:none;cursor:pointer;font:600 16px/1 var(--body);background:var(--azul);color:#fff;border:1px solid var(--azul);transition:background 160ms var(--ease),box-shadow 250ms var(--ease)}
-.btn:hover{background:var(--azul-hover);box-shadow:0 10px 30px -8px rgba(47,92,240,.7)}
-.btn.alt{background:rgba(255,255,255,.04);border-color:rgba(238,241,245,.28);color:var(--texto)}
-.btn.alt:hover{background:rgba(255,255,255,.09);border-color:var(--texto);box-shadow:none}
-.btn.sm{padding:10px 15px;font-size:14px}
-
-/* barra superior */
-.top{border-bottom:1px solid var(--linea);background:rgba(8,9,11,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
-.top .in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
-.volver{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1.2 var(--titulo);color:var(--texto)}
-.volver b{font-weight:800}.volver em{font-style:normal;color:var(--azul-claro)}
-.volver span{color:var(--texto-2);font:400 14px var(--body)}
-@media (max-width:560px){.volver span{display:none}}
-
-.sec{padding-block:96px;border-bottom:1px solid var(--linea)}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:6px}
+.gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:12px;text-decoration:none;cursor:pointer;font:700 17px/1 var(--body);background:var(--naranja);color:var(--tinta);border:2px solid var(--tinta);box-shadow:0 4px 0 var(--tinta);transition:transform 140ms var(--ease),box-shadow 140ms var(--ease),background 140ms}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--tinta)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--tinta)}
+.btn.alt{background:transparent}
+.btn.alt:hover{background:rgba(29,36,64,.06)}
+.btn.sm{padding:11px 16px;font-size:15px;border-radius:10px;box-shadow:0 3px 0 var(--tinta)}
+.sec{padding-block:96px}
 @media (max-width:820px){.sec{padding-block:64px}}
-.cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:end;margin-bottom:44px}
-.cab h2{font-weight:700;font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin-top:12px}
-.cab p{color:var(--texto-2);font-size:18px;max-width:58ch}
-@media (max-width:820px){.cab{grid-template-columns:1fr;gap:16px;margin-bottom:32px}}
+.sobre{font:700 14px/1.4 var(--body);color:var(--naranja-os)}
+.cab{max-width:720px;margin-bottom:48px}
+.cab h2{font-size:clamp(30px,5vw,50px);line-height:1.05;margin-top:8px}
+.cab p{margin-top:14px;color:var(--texto-2);font-size:19px}
+@media (max-width:820px){.cab{margin-bottom:34px}}
 
-/* portada */
-.hero{padding-top:56px;padding-bottom:0;border-bottom:1px solid var(--linea);position:relative;overflow:clip}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(255,122,69,.16),transparent 70%),radial-gradient(50% 60% at 20% 0%,rgba(47,92,240,.16),transparent 70%);pointer-events:none}
-.hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:end;position:relative}
-.hero .txt{padding-bottom:64px}
-.hero h1{font-weight:800;font-size:clamp(40px,6.4vw,78px);line-height:1;margin:16px 0 22px}
-.hero .lead{font-size:20px;color:var(--texto-2);max-width:48ch}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.marca-app{display:flex;align-items:center;gap:12px}
-.marca-app img{width:44px;height:44px;border-radius:11px}
-.marca-app span{font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--azul-claro)}
-.trio{display:flex;justify-content:center;align-items:flex-end;gap:0;padding-top:20px;min-height:420px}
-.trio .tel{flex:none;width:clamp(120px,19vw,210px)}
-.trio .tel:nth-child(1){transform:translateY(34px) rotate(-5deg);margin-right:-26px;z-index:1}
-.trio .tel:nth-child(2){z-index:3;width:clamp(134px,21vw,236px)}
-.trio .tel:nth-child(3){transform:translateY(34px) rotate(5deg);margin-left:-26px;z-index:1}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,246,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.top .in{display:flex;align-items:center;gap:20px;padding:10px 0}
+.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.top .logo img{height:34px;width:auto}
+.top .por{font:500 13px/1.2 var(--body);color:var(--texto-2);padding-left:12px;border-left:1px solid var(--linea)}
+.top nav{margin-left:auto;display:flex;gap:22px;font:600 15px/1 var(--body)}
+.top nav a{text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--naranja)}
+.top .btn{margin-left:8px}
+@media (max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.top .por{display:none}}
+
+.tel{position:relative;flex:none;border-radius:28px;border:5px solid var(--tinta);background:var(--tinta);overflow:hidden;box-shadow:0 22px 40px -24px rgba(29,36,64,.55)}
+.tel img{width:100%;height:auto;aspect-ratio:540/1118;object-fit:cover;object-position:top}
+
+.hero{position:relative;padding-top:56px;overflow:clip;background:radial-gradient(circle at 1px 1px,rgba(29,36,64,.10) 1.2px,transparent 1.4px) 0 0/22px 22px,var(--crema)}
+.hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:end}
+.hero .txt{padding-bottom:72px}
+.hero h1{font-size:clamp(50px,8vw,96px);line-height:.95;margin:14px 0 22px}
+.hero h1 em{font-style:normal;color:var(--naranja-os)}
+.hero .lead{font-size:clamp(18px,2.2vw,22px);color:var(--texto-2);max-width:34ch}
+.hero .rubros{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero .rubros span{font:600 14px/1 var(--body);padding:9px 14px;border-radius:999px;background:var(--blanco);border:1.5px solid var(--tinta)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .gratis{margin-top:16px;font-size:15px;color:var(--texto-2)}
+.trio{display:flex;justify-content:center;align-items:flex-end;padding-top:16px}
+.trio .tel{width:clamp(118px,17vw,196px)}
+.trio .tel:nth-child(1){transform:translateY(40px) rotate(-5deg);margin-right:-22px}
+.trio .tel:nth-child(2){width:clamp(132px,19.5vw,224px);z-index:2}
+.trio .tel:nth-child(3){transform:translateY(40px) rotate(5deg);margin-left:-22px}
 @media (prefers-reduced-motion:no-preference){
-  .trio .tel{animation:sube 900ms var(--ease) both}
-  .trio .tel:nth-child(1){animation-name:sube1;animation-delay:120ms}
-  .trio .tel:nth-child(2){animation-delay:0ms}
-  .trio .tel:nth-child(3){animation-name:sube3;animation-delay:220ms}
-  @keyframes sube{from{opacity:0;transform:translateY(60px)}}
-  @keyframes sube1{from{opacity:0;transform:translateY(90px) rotate(-5deg)}}
-  @keyframes sube3{from{opacity:0;transform:translateY(90px) rotate(5deg)}}
+  .trio .tel:nth-child(2){animation:sube 800ms var(--ease) both}
+  .trio .tel:nth-child(1){animation:sube1 800ms 120ms var(--ease) both}
+  .trio .tel:nth-child(3){animation:sube3 800ms 200ms var(--ease) both}
+  @keyframes sube{from{opacity:0;transform:translateY(70px)}}
+  @keyframes sube1{from{opacity:0;transform:translateY(100px) rotate(-5deg)}}
+  @keyframes sube3{from{opacity:0;transform:translateY(100px) rotate(5deg)}}
 }
-@media (max-width:900px){.hero .in{grid-template-columns:1fr;gap:8px}.hero .txt{padding-bottom:12px}.trio{min-height:0;padding-bottom:0}}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr;gap:6px}.hero .txt{padding-bottom:6px}.trio{padding-top:8px}}
 
-/* marco de celular */
-.tel{position:relative;border-radius:30px;border:5px solid #1b1f2b;background:#000;overflow:hidden;box-shadow:0 30px 70px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07)}
-.tel img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.dolor{background:var(--tinta);color:var(--crema)}
+.dolor .sobre{color:var(--durazno)}
+.dolor h2{font-size:clamp(30px,5vw,50px);line-height:1.05;margin:8px 0 36px;max-width:20ch}
+.dolor ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,246,236,.25)}
+.dolor li{padding:24px 22px 26px 0;border-bottom:1px solid rgba(255,246,236,.25);font:700 clamp(20px,2.2vw,25px)/1.2 var(--titulo);letter-spacing:-.01em}
+.dolor li small{display:block;margin-top:10px;font:400 16px/1.5 var(--body);color:#c9cde0;letter-spacing:0}
+.dolor .sol{margin-top:36px;font:600 clamp(20px,2.6vw,28px)/1.25 var(--titulo);color:var(--durazno);max-width:36ch}
+@media (max-width:900px){.dolor ul{grid-template-columns:repeat(2,minmax(0,1fr))}.dolor li{padding-right:16px}}
+@media (max-width:520px){.dolor ul{grid-template-columns:1fr}}
 
-/* ficha */
-.caso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:start}
-@media (max-width:900px){.caso{grid-template-columns:1fr;gap:32px}}
-.cajetin{width:100%;border-collapse:collapse;border:1px solid var(--linea);font-size:16px}
-.cajetin caption{text-align:left;padding:0 0 12px}
-.cajetin th,.cajetin td{padding:12px 16px;border-top:1px solid var(--linea);text-align:left;vertical-align:top;line-height:1.5}
-.cajetin th{width:30%;font:500 12px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--azul-claro);background:var(--grafito)}
-.cajetin td{color:var(--texto)}
-.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--linea);border-radius:8px;overflow:hidden}
-.cifras div{padding:22px 20px;border-bottom:1px solid var(--linea);border-right:1px solid var(--linea);background:var(--grafito)}
-.cifras div:nth-child(2n){border-right:0}.cifras div:nth-last-child(-n+2){border-bottom:0}
-.cifras b{display:block;font:800 clamp(30px,4vw,42px)/1 var(--titulo);letter-spacing:-.03em}
-.cifras span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:var(--texto-2)}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-block:56px}
+.feat + .feat{border-top:1px solid var(--linea)}
+.feat.inv{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.feat.inv .tx{order:2}
+.feat h3{font-size:clamp(28px,3.8vw,40px);line-height:1.05;margin:8px 0 14px}
+.feat .tx>p{color:var(--texto-2);font-size:19px}
+.feat ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.feat li{position:relative;padding-left:26px;font-size:17px;line-height:1.5}
+.feat li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:3px;background:var(--naranja)}
+.feat li b{font-weight:700}
+.pant{display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.pant .tel{width:clamp(110px,15vw,180px)}
+.pant .tel:nth-child(2){margin-top:34px}
+.pant.dos .tel{width:clamp(130px,18vw,214px)}
+.pant.dos .tel:nth-child(2){margin-top:44px}
+@media (max-width:900px){.feat,.feat.inv{grid-template-columns:1fr;gap:28px;padding-block:44px}.feat.inv .tx{order:0}.pant .tel{width:30%}.pant.dos .tel{width:44%}}
+@media (max-width:560px){.pant{gap:10px}.pant .tel{width:31%;border-width:4px;border-radius:20px}.pant .tel:nth-child(2){margin-top:22px}.pant.dos .tel{width:44%}.pant.dos .tel:nth-child(2){margin-top:28px}}
 
-/* galería */
-.riel-tel{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 26px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
-.riel-tel figure{flex:none;margin:0;width:min(250px,68vw);scroll-snap-align:start}
-.riel-tel figcaption{margin-top:16px;font-size:15.5px;line-height:1.5;color:var(--texto-2)}
-.riel-tel figcaption b{display:block;color:var(--texto);font:600 17px/1.3 var(--titulo);margin-bottom:4px}
-.nota{margin-top:6px;font:400 13px/1.6 var(--mono);color:var(--texto-2)}
+.botica{background:#E9F3EC;border-block:1px solid #cfe3d6}
+.botica .sobre{color:#1d6b54}
+.botica .cab p{color:#456a5d}
+.botica .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.botica ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.botica li{position:relative;padding-left:28px;font-size:17.5px;line-height:1.5}
+.botica li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:4px;background:#1d6b54}
+.botica li b{display:block;font-weight:700}
+.botica li span{color:#456a5d}
+.botica .nota{margin-top:30px;padding:14px 16px;border-radius:10px;background:#fff;border:1px solid #cfe3d6;font-size:15px;color:#456a5d;max-width:760px}
+.botica .pant{gap:14px}
+.botica .pant .tel{border-color:#0f3d34;background:#0f3d34;width:clamp(100px,13.5vw,164px)}
+@media (max-width:900px){.botica .grid{grid-template-columns:1fr;gap:34px}.botica .pant .tel{width:23%}}
+@media (max-width:560px){.botica .pant{gap:8px}.botica .pant .tel{width:23.5%;border-width:3px;border-radius:14px}.botica .pant .tel:nth-child(2n){margin-top:18px}}
 
-/* videos */
-.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;max-width:760px;margin:0 auto}
-@media (max-width:640px){.videos{grid-template-columns:1fr;max-width:340px}}
-.videos figure{margin:0}
-.videos video{width:100%;aspect-ratio:9/16;background:#000;border-radius:18px;border:1px solid var(--linea);object-fit:cover}
-.videos figcaption{margin-top:14px;font-size:15.5px;color:var(--texto-2);line-height:1.5}
-.videos figcaption b{display:block;color:var(--texto);font:600 17px/1.3 var(--titulo)}
+.otros{background:var(--blanco);border-bottom:1px solid var(--linea)}
+.otros .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
+.otros h2{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin-top:8px}
+.otros p.d{color:var(--texto-2);margin-top:14px;max-width:52ch}
+.otros .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.otros .caja{padding:26px;border:2px solid var(--tinta);border-radius:16px;background:var(--crema);box-shadow:6px 6px 0 var(--tinta)}
+.otros .caja b{display:block;font:800 22px/1.2 var(--titulo);margin-bottom:10px}
+.otros .caja ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--texto-2);font-size:17px}
+@media (max-width:820px){.otros .in{grid-template-columns:1fr}}
 
-/* arquitectura */
-.arq{border:1px solid var(--linea);border-radius:10px;background:var(--grafito);padding:20px}
-.arq svg{width:100%;height:auto;display:block}
-.arq text{font-family:var(--body)}
-.decisiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
-@media (max-width:760px){.decisiones{grid-template-columns:1fr}}
-.dec{padding:26px 26px 24px;border:1px solid var(--linea);border-radius:10px;background:var(--grafito)}
-.dec h3{font-weight:600;font-size:21px;line-height:1.25;margin-bottom:8px}
-.dec p{color:var(--texto-2);font-size:16.5px}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.stack span{font:400 13px/1 var(--mono);padding:9px 12px;border:1px solid var(--linea);border-radius:999px;color:var(--texto-2)}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:p}
+.pasos li{counter-increment:p;padding:26px 24px 28px;border:2px solid var(--tinta);border-radius:16px;background:var(--blanco)}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--naranja);border:2px solid var(--tinta);font:800 18px var(--titulo);margin-bottom:14px}
+.pasos h3{font-size:22px;line-height:1.15;margin-bottom:8px}
+.pasos p{color:var(--texto-2);font-size:17px}
+@media (max-width:820px){.pasos{grid-template-columns:1fr}}
 
-/* historia */
-.linea{list-style:none;margin:0;padding:0;border-left:1px solid var(--linea);margin-left:6px}
-.linea li{position:relative;padding:0 0 34px 30px}
-.linea li:last-child{padding-bottom:0}
-.linea li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--negro);border:2px solid var(--azul-claro)}
-.linea li.hoy::before{background:var(--naranja);border-color:var(--naranja)}
-.linea time{display:block;font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--azul-claro);margin-bottom:4px}
-.linea h3{font-weight:600;font-size:21px;line-height:1.3;margin-bottom:4px}
-.linea p{color:var(--texto-2);font-size:16.5px;max-width:62ch}
-.historia{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}
-@media (max-width:900px){.historia{grid-template-columns:1fr;gap:44px}}
-.metodo{display:grid;gap:0;border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:var(--grafito)}
-.metodo h3{padding:22px 24px 0;font-weight:700;font-size:24px}
-.metodo ol{list-style:none;margin:0;padding:8px 24px 6px;counter-reset:m}
-.metodo li{counter-increment:m;position:relative;padding:16px 0 16px 38px;border-bottom:1px solid var(--linea);font-size:16.5px;line-height:1.5}
-.metodo li:last-child{border-bottom:0}
-.metodo li::before{content:counter(m);position:absolute;left:0;top:16px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);background:var(--tinta);color:var(--crema)}
-.metodo li b{display:block;font-weight:600}
-.metodo li span{color:var(--texto-2)}
+.videos{background:var(--crema-2);border-block:1px solid var(--linea)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;max-width:720px}
+.vgrid figure{margin:0}
+.vgrid video{width:100%;aspect-ratio:9/16;background:#000;border-radius:20px;border:3px solid var(--tinta);object-fit:cover;box-shadow:0 22px 40px -26px rgba(29,36,64,.6)}
+.vgrid figcaption{margin-top:14px;font-size:16px;color:var(--texto-2);line-height:1.45}
+.vgrid figcaption b{display:block;color:var(--texto);font:800 19px/1.2 var(--titulo);margin-bottom:3px}
+.videos .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
+.videos .cab{margin:0}
+@media (max-width:900px){.videos .in{grid-template-columns:1fr;gap:30px}}
+@media (max-width:560px){.vgrid{gap:14px}.vgrid video{border-radius:14px}}
 
-/* cierre */
-.cierre{padding-block:96px;text-align:left}
+.conf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.conf div{padding:22px 0 0;border-top:3px solid var(--tinta)}
+.conf h3{font-size:22px;line-height:1.15;margin-bottom:8px}
+.conf p{color:var(--texto-2);font-size:17px}
+@media (max-width:820px){.conf{grid-template-columns:1fr;gap:20px}}
+details.ficha{margin-top:30px;border:1.5px solid var(--linea);border-radius:14px;background:var(--blanco)}
+details.ficha summary{cursor:pointer;list-style:none;padding:18px 22px;font:700 17px/1.3 var(--body);display:flex;justify-content:space-between;gap:12px}
+details.ficha summary::-webkit-details-marker{display:none}
+details.ficha summary::after{content:"+";font:700 22px/1 var(--body);color:var(--naranja-os)}
+details.ficha[open] summary::after{content:"−"}
+details.ficha .cuerpo{padding:4px 22px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){details.ficha .cuerpo{grid-template-columns:1fr}}
+.cajetin{width:100%;border-collapse:collapse;font-size:16px}
+.cajetin th,.cajetin td{padding:10px 12px;border-top:1px solid var(--linea);text-align:left;vertical-align:top;line-height:1.45}
+.cajetin th{width:30%;font-weight:700;color:var(--naranja-os)}
+.arq{border:1px solid var(--linea);border-radius:10px;background:#fff;padding:12px}
+.arq svg{width:100%;height:auto}
+
+.faq{max-width:820px}
+.faq details{border-top:1.5px solid var(--linea)}
+.faq details:last-child{border-bottom:1.5px solid var(--linea)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 4px;font:700 clamp(18px,2.2vw,21px)/1.3 var(--titulo);display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 26px/1 var(--body);color:var(--naranja-os);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 4px 22px;color:var(--texto-2);font-size:17.5px;max-width:64ch}
+
+.cierre{background:var(--tinta);color:var(--crema);padding-block:88px}
 .cierre .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
-.cierre h2{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.05}
-.cierre p{color:var(--texto-2);margin-top:16px;max-width:52ch}
-.cierre .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
-@media (max-width:820px){.cierre{padding-block:64px}.cierre .in{grid-template-columns:1fr}}
-footer{padding:28px 0 40px;border-top:1px solid var(--linea);color:var(--texto-2);font-size:14px}
+.cierre h2{font-size:clamp(34px,5.6vw,64px);line-height:1}
+.cierre h2 em{font-style:normal;color:var(--durazno)}
+.cierre p{margin-top:16px;color:#c9cde0;max-width:46ch}
+.cierre .ctas{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cierre .btn{background:var(--naranja);border-color:var(--crema);box-shadow:0 4px 0 var(--crema);color:var(--tinta)}
+.cierre .btn.alt{background:transparent;color:var(--crema)}
+.cierre small{color:#a9afcc;font-size:14.5px}
+@media (max-width:820px){.cierre{padding-block:60px}.cierre .in{grid-template-columns:1fr}}
+footer{background:var(--tinta);color:#a9afcc;border-top:1px solid rgba(255,246,236,.15);padding:24px 0 36px;font-size:14.5px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-footer a{color:var(--azul-claro)}
+footer a{color:var(--durazno)}
 </style>
 </head>
 <body>
+
 <header class="top gut">
   <div class="in">
-    <a class="volver" href="../../#trabajos" aria-label="Volver al portafolio de Kuntek"><b>kun<em>tek</em></b><span>← Volver a los trabajos</span></a>
-    <a class="btn sm" href="https://wa.me/51945906676?text=Hola%20Kevin%2C%20vi%20Tiendix%20en%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="logo" href="#inicio" aria-label="Tiendix, inicio de la página"><img src="img/logo.svg" width="112" height="34" alt="Tiendix"><span class="por">un producto de <b>Kuntek</b></span></a>
+    <nav aria-label="Secciones">
+      <a href="#que-hace">Qué hace</a>
+      <a href="#botica">Boticas</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn sm" href="https://wa.me/51945906676?text=Hola%20Kevin%2C%20quiero%20probar%20Tiendix%20en%20mi%20negocio." target="_blank" rel="noopener">Pruébalo gratis</a>
   </div>
 </header>
 
-<main>
-  <section class="hero gut" aria-labelledby="titulo">
-    <div class="in">
-      <div class="txt">
-        <div class="marca-app"><img src="img/icono.svg" width="44" height="44" alt="Ícono de Tiendix"><span>Producto propio · App Android</span></div>
-        <h1 id="titulo">Tiendix: la caja de la bodega, en el celular</h1>
-        <p class="lead">Una app para que bodegas, tiendas y boticas registren sus ventas, cierren la caja y sepan cuánto ganaron hoy. Cada vendedor entra con su propia cuenta y el dueño lo ve todo en un resumen.</p>
-        <div class="ctas">
-          <a class="btn" href="#videos">Ver los videos</a>
-          <a class="btn alt" href="#pantallas">Ver las pantallas</a>
-        </div>
-      </div>
-      <div class="trio" aria-hidden="true">
-        <div class="tel"><img src="img/vender.webp" width="390" height="844" alt="" fetchpriority="high"></div>
-        <div class="tel"><img src="img/inicio.webp" width="390" height="1000" alt="" fetchpriority="high"></div>
-        <div class="tel"><img src="img/cobrar.webp" width="390" height="844" alt="" fetchpriority="high"></div>
-      </div>
-    </div>
-  </section>
+<main id="inicio">
 
-  <section class="sec gut" id="ficha" aria-labelledby="h-ficha">
-    <div class="in">
-      <div class="cab">
-        <div><p class="eti">El proyecto</p><h2 id="h-ficha">Qué es y qué tan grande es</h2></div>
-        <p>Empezó el 18 de setiembre de 2026 como una app local para un solo negocio. Tres días después pasó a ser un producto para varios negocios, cada uno con sus datos separados en la nube. Hoy va por la versión 1.6.0.</p>
-      </div>
-      <div class="caso">
-        <table class="cajetin">
-          <caption class="eti">Ficha del proyecto</caption>
-          <tr><th>Para quién</th><td>Bodegas, minimarkets, tiendas y boticas</td></tr>
-          <tr><th>Rubros</th><td>Tienda y Farmacia (con lotes y vencimientos)</td></tr>
-          <tr><th>Equipos</th><td>Celular Android. Se instala directo, sin Play Store por ahora</td></tr>
-          <tr><th>Cuentas</th><td>Cada negocio tiene su cuenta; dentro, cada vendedor con su PIN y su caja. Nadie se registra solo: las cuentas las crea Kuntek</td></tr>
-          <tr><th>Tecnología</th><td>Flutter (Dart), Firebase, Cloudflare Workers y R2</td></tr>
-          <tr><th>Qué hice</th><td>Todo: diseño, programación, pruebas, publicación de versiones y marca</td></tr>
-        </table>
-        <div class="cifras">
-          <div><b>1.6.0</b><span>versión actual, tras 11 versiones entregadas</span></div>
-          <div><b>107 mil</b><span>líneas de código de la app</span></div>
-          <div><b>+3 000</b><span>pruebas automáticas que se corren antes de cada cambio</span></div>
-          <div><b>109</b><span>pantallas y estados catalogados y rediseñados</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec gut" id="pantallas" aria-labelledby="h-pan">
-    <div class="in">
-      <div class="cab">
-        <div><p class="eti">Pantallas</p><h2 id="h-pan">Lo que ve el dueño y lo que ve el vendedor</h2></div>
-        <p>Desliza para ver el recorrido de un día: el resumen del dueño, una venta de principio a fin, el control de vencimientos de una botica y los vendedores con su PIN.</p>
-      </div>
-      <div class="riel-tel" tabindex="0" role="group" aria-label="Pantallas de Tiendix, desliza hacia los lados">
-        <figure><div class="tel"><img src="img/inicio.webp" width="390" height="1000" alt="Inicio de Tiendix: ganancia del mes, stock bajo, por cobrar y caja abierta" loading="lazy"></div><figcaption><b>Inicio del dueño</b>Cuánto ganó en el mes, qué se está acabando, cuánto le deben y cuánto efectivo debería haber en caja.</figcaption></figure>
-        <figure><div class="tel"><img src="img/vender.webp" width="390" height="844" alt="Pantalla Vender con buscador y productos más vendidos" loading="lazy"></div><figcaption><b>Vender</b>Busca por nombre o código, o escanea con la cámara. Los más vendidos quedan a un toque.</figcaption></figure>
-        <figure><div class="tel"><img src="img/carrito.webp" width="390" height="844" alt="Carrito con dos productos, descuento y cliente opcional" loading="lazy"></div><figcaption><b>Carrito</b>Cantidades, descuento y cliente opcional. Si el vendedor sale de la app, el carrito sigue ahí.</figcaption></figure>
-        <figure><div class="tel"><img src="img/cobrar.webp" width="390" height="844" alt="Cobrar con efectivo, Yape, tarjeta o fiado, con vuelto" loading="lazy"></div><figcaption><b>Cobrar</b>Efectivo con vuelto, Yape, tarjeta o fiado. También se puede pagar con dos medios a la vez.</figcaption></figure>
-        <figure><div class="tel"><img src="img/farmacia.webp" width="390" height="900" alt="Inicio de la versión Farmacia con el semáforo de lotes por vencer" loading="lazy"></div><figcaption><b>Botica: semáforo de lotes</b>Cada lote en rojo, naranja o verde según su vencimiento, para vender primero lo que vence antes.</figcaption></figure>
-        <figure><div class="tel"><img src="img/personas.webp" width="390" height="900" alt="Personas que atienden: dueña y vendedor con permisos y PIN" loading="lazy"></div><figcaption><b>Personas y permisos</b>Cada persona con su PIN y sus permisos. Cada una cuenta su propia caja.</figcaption></figure>
-      </div>
-      <p class="nota">Las capturas usan datos de ejemplo de la «Bodega Doña Chela», un negocio ficticio.</p>
-    </div>
-  </section>
-
-  <section class="sec gut" id="videos" aria-labelledby="h-vid">
-    <div class="in">
-      <div class="cab">
-        <div><p class="eti">En movimiento</p><h2 id="h-vid">Dos videos de 30 segundos</h2></div>
-        <p>Los publiqué en Instagram y TikTok de Kuntek. Cuentan el problema que resuelve Tiendix: vender mucho no es lo mismo que ganar, y cerrar la caja debería cuadrar.</p>
-      </div>
-      <div class="videos">
-        <figure>
-          <video controls preload="none" playsinline poster="img/video1.webp" aria-label="Video: Vendí todo el día, ¿y cuánto es mío?"><source src="img/video1.mp4" type="video/mp4"></video>
-          <figcaption><b>Vendí todo el día… ¿y cuánto es mío?</b>La ganancia real, con lo que entró y lo que salió.</figcaption>
-        </figure>
-        <figure>
-          <video controls preload="none" playsinline poster="img/video2.webp" aria-label="Video: Cerré la caja, ¿y faltan 5 soles?"><source src="img/video2.mp4" type="video/mp4"></video>
-          <figcaption><b>Cerré la caja… ¿y faltan S/ 5?</b>El cierre por turno, con el arqueo.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec gut" id="construccion" aria-labelledby="h-con">
-    <div class="in">
-      <div class="cab">
-        <div><p class="eti">Cómo está construida</p><h2 id="h-con">Un celular, una nube y un guardián de fotos</h2></div>
-        <p>La app guarda todo primero en el celular y lo sincroniza cuando hay señal. En la nube, cada negocio vive en su propio espacio y las reglas del servidor impiden que uno vea lo de otro.</p>
-      </div>
-      <div class="arq">
-        <svg viewBox="0 0 960 330" role="img" aria-label="Diagrama: la app Flutter en el celular guarda en Firestore con reglas por negocio y sube fotos mediante un Worker de Cloudflare que verifica la sesión antes de guardar en R2.">
-          <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb0ff"/></marker></defs>
-          <g font-size="17" fill="#eef1f5">
-            <rect x="20" y="95" width="250" height="140" rx="12" fill="#161922" stroke="#2f5cf0" stroke-width="1.5"/>
-            <text x="145" y="132" text-anchor="middle" font-weight="600" font-size="20">App en el celular</text>
-            <text x="145" y="163" text-anchor="middle" fill="#a9b2bf">Flutter · Android</text>
-            <text x="145" y="190" text-anchor="middle" fill="#a9b2bf">Guarda sin señal</text>
-            <text x="145" y="214" text-anchor="middle" fill="#a9b2bf">y sincroniza solo</text>
-
-            <rect x="390" y="20" width="270" height="110" rx="12" fill="#161922" stroke="#232833" stroke-width="1.5"/>
-            <text x="525" y="56" text-anchor="middle" font-weight="600" font-size="20">Firebase</text>
-            <text x="525" y="84" text-anchor="middle" fill="#a9b2bf">Inicio de sesión y base de datos</text>
-            <text x="525" y="108" text-anchor="middle" fill="#a9b2bf">Un espacio por negocio</text>
-
-            <rect x="390" y="200" width="270" height="110" rx="12" fill="#161922" stroke="#232833" stroke-width="1.5"/>
-            <text x="525" y="236" text-anchor="middle" font-weight="600" font-size="20">Worker de Cloudflare</text>
-            <text x="525" y="264" text-anchor="middle" fill="#a9b2bf">Verifica la sesión antes</text>
-            <text x="525" y="288" text-anchor="middle" fill="#a9b2bf">de aceptar una foto</text>
-
-            <rect x="770" y="215" width="170" height="80" rx="12" fill="#161922" stroke="#232833" stroke-width="1.5"/>
-            <text x="855" y="250" text-anchor="middle" font-weight="600" font-size="20">Cloudflare R2</text>
-            <text x="855" y="276" text-anchor="middle" fill="#a9b2bf">Fotos y logos</text>
-
-            <rect x="770" y="35" width="170" height="80" rx="12" fill="#161922" stroke="#ff7a45" stroke-width="1.5"/>
-            <text x="855" y="70" text-anchor="middle" font-weight="600" font-size="20">Reglas</text>
-            <text x="855" y="96" text-anchor="middle" fill="#a9b2bf">724 líneas, probadas</text>
-          </g>
-          <g stroke="#8fb0ff" stroke-width="2" fill="none" marker-end="url(#f)">
-            <path d="M270 140 C330 140 330 80 386 80"/>
-            <path d="M270 190 C330 190 330 255 386 255"/>
-            <path d="M660 255 H766"/>
-            <path d="M660 75 H766" stroke="#ff7a45" marker-end="url(#f)"/>
-          </g>
-        </svg>
-      </div>
-      <div class="decisiones">
-        <div class="dec"><h3>Se vende aunque no haya señal</h3><p>Las ventas y gastos se registran en el celular y suben cuando vuelve el internet. El vendedor ve un aviso de que quedó guardado y otro cuando se sincroniza.</p></div>
-        <div class="dec"><h3>Cada negocio, su espacio</h3><p>No hay registro público. Las reglas del servidor se probaron con un emulador para asegurar que un negocio nunca lee los datos de otro.</p></div>
-        <div class="dec"><h3>El PIN y los permisos</h3><p>Dentro de un negocio, cada persona entra con un PIN guardado cifrado y solo ve lo que el dueño le permite, por ejemplo no ver costos ni ganancias.</p></div>
-        <div class="dec"><h3>Cuidar el costo de la nube</h3><p>Ya con la app andando medí cuántas lecturas hacía a la base de datos y compartí las consultas repetidas: bajaron 50 % las de productos y 66 % las de deudas.</p></div>
-      </div>
-      <div class="stack" aria-label="Tecnologías">
-        <span>Flutter</span><span>Dart</span><span>Firebase Auth</span><span>Cloud Firestore</span><span>Cloudflare Workers</span><span>Cloudflare R2</span><span>Escáner con la cámara</span><span>Impresora térmica Bluetooth</span><span>Importación de Excel</span><span>Informes en PDF</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec gut" id="historia" aria-labelledby="h-his">
-    <div class="in">
-      <div class="cab">
-        <div><p class="eti">Cómo se trabajó</p><h2 id="h-his">De una idea a la versión 1.6.0 en menos de tres meses</h2></div>
-        <p>Cada etapa se diseñó primero, se aprobó, se programó en una rama aparte y solo entró al producto cuando pasó las pruebas y se probó en un celular de verdad.</p>
-      </div>
-      <div class="historia">
-        <ol class="linea">
-          <li><time datetime="2026-09-18">18 – 21 de setiembre</time><h3>Nace como app local</h3><p>Ingresos, gastos e inventario para un negocio. A los tres días se decide convertirla en un producto para varios negocios, con cuentas en la nube.</p></li>
-          <li><time datetime="2026-10-13">13 – 16 de octubre</time><h3>Vender de verdad</h3><p>Carrito de ventas, cobro con Yape y Plin, fiado, ticket, escáner e impresora (1.1.0). Actualizaciones dentro de la app (1.1.4). Caja por turno y vendedores con PIN (1.2.1). Varios celulares por negocio (1.3.0).</p></li>
-          <li><time datetime="2026-10-17">17 – 26 de octubre</time><h3>Panel de administración y rubro Farmacia</h3><p>Un panel para crear cuentas, planes y categorías (1.4.0). Después, la base de Farmacia: lotes, vencimientos e ingreso de mercadería leyendo facturas en Excel (1.5.0).</p></li>
-          <li><time datetime="2026-11-24">Noviembre</time><h3>Rediseño completo</h3><p>Se catalogaron 109 pantallas y estados y se rediseñaron en dos rubros, con letra grande para quien la necesite. Cada pantalla se comprobó en el celular.</p></li>
-          <li class="hoy"><time datetime="2026-12-06">6 de diciembre</time><h3>Versión 1.6.0</h3><p>Pantallas nuevas y menos consumo de la nube. Siguen en camino la versión para computadora y la facturación electrónica.</p></li>
-        </ol>
-        <div class="metodo">
-          <h3>Las reglas del proyecto</h3>
-          <ol>
-            <li><b>Primero se diseña</b><span>Cada fase empieza con su diseño; se aprueba antes de programar.</span></li>
-            <li><b>Una tarea, una rama</b><span>Cada cambio se hace aparte y no toca el producto hasta ser revisado.</span></li>
-            <li><b>Pruebas antes de integrar</b><span>Más de 3 000 pruebas automáticas deben pasar en cada cambio.</span></li>
-            <li><b>Se prueba en un celular real</b><span>Hay fallas que solo aparecen en la mano, como el teclado que tapa un campo.</span></li>
-            <li><b>Todo queda escrito</b><span>Una bitácora de decisiones, para que el proyecto se pueda retomar en cualquier momento.</span></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cierre gut" aria-labelledby="h-fin">
-    <div class="in">
-      <div>
-        <h2 id="h-fin">¿Tu negocio necesita algo así?</h2>
-        <p>Cuéntame cómo llevas hoy tus ventas, tu caja y tu inventario. Si encaja, te preparo una demostración con los datos de tu negocio antes de que decidas.</p>
+<section class="hero gut" aria-labelledby="t-hero">
+  <div class="in">
+    <div class="txt">
+      <p class="sobre">App para bodegas, tiendas y boticas</p>
+      <h1 id="t-hero">Tu negocio, <em>clarito.</em></h1>
+      <p class="lead">Registra tus ventas, cierra la caja sin dudas y mira cuánto ganaste hoy. Todo desde tu celular, aunque no haya señal.</p>
+      <div class="rubros">
+        <span>Bodegas</span><span>Minimarkets</span><span>Tiendas</span><span>Boticas y farmacias</span>
       </div>
       <div class="ctas">
-        <a class="btn" href="https://wa.me/51945906676?text=Hola%20Kevin%2C%20vi%20Tiendix%20en%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener">Escríbeme por WhatsApp <span aria-hidden="true">→</span></a>
-        <a class="btn alt" href="../../sistemas/pos/">Probar la demo de punto de venta</a>
-        <a class="btn alt" href="../../#trabajos">Ver más trabajos</a>
+        <a class="btn" href="https://wa.me/51945906676?text=Hola%20Kevin%2C%20quiero%20probar%20Tiendix%20en%20mi%20negocio." target="_blank" rel="noopener">Pedir mi prueba gratis</a>
+        <a class="btn alt" href="#que-hace">Ver qué hay adentro</a>
+      </div>
+      <p class="gratis">Una semana gratis. Funciona en celulares Android.</p>
+    </div>
+    <div class="trio" aria-hidden="true">
+      <div class="tel"><img src="p/vender.webp" width="540" height="1118" alt="" fetchpriority="high"></div>
+      <div class="tel"><img src="p/inicio.webp" width="540" height="1118" alt="" fetchpriority="high"></div>
+      <div class="tel"><img src="p/cobrar.webp" width="540" height="1118" alt="" fetchpriority="high"></div>
+    </div>
+  </div>
+</section>
+
+<section class="dolor sec gut" aria-labelledby="t-dolor">
+  <div class="in">
+    <p class="sobre">¿Te suena?</p>
+    <h2 id="t-dolor">Vender mucho no es lo mismo que saber cuánto ganas</h2>
+    <ul>
+      <li>Vendes todo el día y no sabes cuánto es tuyo<small>Entra plata, salen gastos y mercadería, y la ganancia queda en el aire.</small></li>
+      <li>Cierras la caja y faltan cinco soles<small>Un vuelto mal dado, un gasto sin anotar, y nadie sabe dónde quedó.</small></li>
+      <li>Fías y se te olvida anotar<small>El cuaderno se pierde o se moja, y las deudas se cobran tarde.</small></li>
+      <li>Te enteras tarde de lo que se acabó<small>Un cliente pregunta y ya no queda. En la botica, un lote se vence.</small></li>
+    </ul>
+    <p class="sol">Tiendix pone todo eso en un solo lugar, en el celular que ya tienes.</p>
+  </div>
+</section>
+
+<section class="sec gut" id="que-hace" aria-labelledby="t-hace">
+  <div class="in">
+    <div class="cab">
+      <p class="sobre">Qué hay adentro</p>
+      <h2 id="t-hace">Lo que haces en tu negocio cada día, ya resuelto</h2>
+      <p>Pantallas reales de la app, con datos de ejemplo de la «Bodega Doña Chela».</p>
+    </div>
+
+    <article class="feat">
+      <div class="tx">
+        <p class="sobre">Vender</p>
+        <h3>Cobra en segundos, con el ticket listo</h3>
+        <p>Busca el producto por su nombre o escanea el código de barras con la cámara.</p>
+        <ul>
+          <li><b>Cobra como paga tu cliente:</b> efectivo con vuelto, Yape con tu propio QR, tarjeta o fiado. También con dos medios a la vez.</li>
+          <li><b>Descuento y cliente</b> opcionales en el carrito.</li>
+          <li><b>Ticket</b> para compartir en PDF o imprimir en papel de 58 u 80 mm.</li>
+        </ul>
+      </div>
+      <div class="pant">
+        <div class="tel"><img src="p/vender.webp" width="540" height="1118" alt="Pantalla Vender con buscador, categorías y productos" loading="lazy"></div>
+        <div class="tel"><img src="p/cobrar.webp" width="540" height="1118" alt="Pantalla Cobrar con efectivo, Yape o fiado, y el vuelto" loading="lazy"></div>
+        <div class="tel"><img src="p/ticket.webp" width="540" height="1118" alt="Vista previa del ticket de venta" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feat inv">
+      <div class="tx">
+        <p class="sobre">Caja</p>
+        <h3>La caja de cada turno, que sí cuadra</h3>
+        <p>Abres con tu sencillo y trabajas tranquilo. Al cerrar, Tiendix te dice cuánto debería haber y tú cuentas lo que hay.</p>
+        <ul>
+          <li><b>Entró y Salió:</b> anota el efectivo que entra o sale sin venta, y queda en el historial.</li>
+          <li><b>Cierre con diferencia:</b> si falta o sobra, lo ves al instante.</li>
+          <li><b>Cajas de hoy e historial</b> para revisar cualquier turno.</li>
+        </ul>
+      </div>
+      <div class="pant">
+        <div class="tel"><img src="p/caja-abrir.webp" width="540" height="1118" alt="Abrir caja con el sencillo inicial" loading="lazy"></div>
+        <div class="tel"><img src="p/inicio.webp" width="540" height="1118" alt="Inicio del dueño con la ganancia del mes y la caja abierta" loading="lazy"></div>
+        <div class="tel"><img src="p/caja-cierre.webp" width="540" height="1118" alt="Cerrar caja: cuánto debería haber y cuánto se contó" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="tx">
+        <p class="sobre">Fiado</p>
+        <h3>El cuaderno de fiado, sin cuaderno</h3>
+        <p>Anota quién se llevó qué y cuánto debe. Cada abono se descuenta y la deuda va bajando.</p>
+        <ul>
+          <li><b>Venta fiada en un paso:</b> eliges el cliente y lo que deja a cuenta.</li>
+          <li><b>Por cobrar:</b> cuánto te deben en total y quiénes deben.</li>
+          <li><b>Abonos parciales,</b> con su historial.</li>
+        </ul>
+      </div>
+      <div class="pant dos">
+        <div class="tel"><img src="p/fiado-venta.webp" width="540" height="1118" alt="Venta fiada: elegir cliente y lo que deja a cuenta" loading="lazy"></div>
+        <div class="tel"><img src="p/fiado-pago.webp" width="540" height="1118" alt="Registrar el pago de un cliente que debe" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feat inv">
+      <div class="tx">
+        <p class="sobre">Inventario</p>
+        <h3>Sabe qué tienes y qué se está acabando</h3>
+        <p>Tus productos con foto, precio y stock. La app te muestra cuáles están por agotarse.</p>
+        <ul>
+          <li><b>Etiquetas con código de barras:</b> eliges los productos y el tamaño, y creas el PDF para pegar.</li>
+          <li><b>Catálogo para tus clientes</b> en Vitrina, Lista de precios o Revista.</li>
+          <li><b>Compra de mercadería:</b> importa tu factura en Excel o CSV.</li>
+          <li><b>Productos sin costo:</b> la app te avisa para que completes tu ganancia real.</li>
+        </ul>
+      </div>
+      <div class="pant">
+        <div class="tel"><img src="p/inventario.webp" width="540" height="1118" alt="Inventario con productos, stock bajo y productos sin costo" loading="lazy"></div>
+        <div class="tel"><img src="p/etiquetas.webp" width="540" height="1118" alt="Etiquetas con código de barras" loading="lazy"></div>
+        <div class="tel"><img src="p/catalogo.webp" width="540" height="1118" alt="Catálogo para clientes en PDF" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="tx">
+        <p class="sobre">Resumen y reportes</p>
+        <h3>Cuánto ganaste, sin sacar cuentas</h3>
+        <p>Al abrir la app ves cómo va tu mes. Y cuando quieres el detalle, está en los reportes.</p>
+        <ul>
+          <li><b>Resumen del mes</b> y ganancia real.</li>
+          <li><b>Reporte de ventas:</b> cómo te pagaron y lo más vendido.</li>
+          <li><b>Reporte de inventario</b> y de cajas.</li>
+          <li><b>Exporta a PDF</b> para guardarlo o enviarlo.</li>
+        </ul>
+      </div>
+      <div class="pant">
+        <div class="tel"><img src="p/inicio.webp" width="540" height="1118" alt="Inicio con el resumen del mes" loading="lazy"></div>
+        <div class="tel"><img src="p/reporte-ventas.webp" width="540" height="1118" alt="Reporte de ventas" loading="lazy"></div>
+        <div class="tel"><img src="p/reporte-inventario.webp" width="540" height="1118" alt="Reporte de inventario" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="feat inv">
+      <div class="tx">
+        <p class="sobre">Sin señal y con equipo</p>
+        <h3>Vende aunque se caiga el internet</h3>
+        <p>Si no hay señal, sigues vendiendo. Tus ventas se guardan y se suben solas cuando vuelve la conexión.</p>
+        <ul>
+          <li><b>Vendedores con PIN.</b> Tú decides qué puede ver y hacer cada persona.</li>
+          <li><b>Equipos permitidos:</b> controlas desde qué celulares se usa tu cuenta.</li>
+          <li><b>Proveedores y clientes</b> guardados en un solo lugar.</li>
+        </ul>
+      </div>
+      <div class="pant dos">
+        <div class="tel"><img src="p/sin-senal.webp" width="540" height="1118" alt="Aviso: sin internet, tus ventas se guardan y se suben solas" loading="lazy"></div>
+        <div class="tel"><img src="p/menu.webp" width="540" height="1118" alt="Menú con ventas, inventario, reportes y equipo de trabajo" loading="lazy"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="botica sec gut" id="botica" aria-labelledby="t-bot">
+  <div class="in">
+    <div class="cab">
+      <p class="sobre">Versión para boticas y farmacias</p>
+      <h2 id="t-bot">Vencimientos controlados, lote por lote</h2>
+      <p>Si tienes una botica, Tiendix cuida lo que más importa: que nada se venza en el estante.</p>
+    </div>
+    <div class="grid">
+      <ul>
+        <li><b>Semáforo de lotes</b><span>Ves de un vistazo qué está vencido, por vencer o en regla.</span></li>
+        <li><b>Lista de vencimientos</b><span>Todos los lotes ordenados por fecha.</span></li>
+        <li><b>Sale primero lo que vence antes</b><span>Cada producto muestra sus lotes y marca cuál vender primero.</span></li>
+        <li><b>Equivalentes con precio por unidad</b><span>Si un producto se agotó, ves los de mismo principio activo y cuál sale más barato.</span></li>
+        <li><b>Ingreso de mercadería</b><span>Importa tus facturas en Excel o CSV.</span></li>
+      </ul>
+      <div class="pant">
+        <div class="tel"><img src="p/f-semaforo.webp" width="540" height="1118" alt="Inicio de la versión Farmacia con el semáforo de lotes" loading="lazy"></div>
+        <div class="tel"><img src="p/f-vencimientos.webp" width="540" height="1118" alt="Lista de vencimientos" loading="lazy"></div>
+        <div class="tel"><img src="p/f-lotes.webp" width="540" height="1118" alt="Ficha de producto con sus lotes" loading="lazy"></div>
+        <div class="tel"><img src="p/f-equivalentes.webp" width="540" height="1118" alt="Equivalentes con precio por unidad" loading="lazy"></div>
       </div>
     </div>
-  </section>
+    <p class="nota">Los datos de las pantallas son de prueba. Tiendix solo muestra equivalencias de tu inventario: cambiar un medicamento por otro lo decide siempre el profesional que atiende.</p>
+  </div>
+</section>
+
+<section class="otros sec gut" aria-labelledby="t-otros">
+  <div class="in">
+    <div>
+      <p class="sobre">¿Tu negocio es otro?</p>
+      <h2 id="t-otros">Hoteles, hostales y gimnasios también pueden tener su sistema</h2>
+      <p class="d">Tiendix está hecha para tiendas y boticas. Si tienes un hotel, un gimnasio u otro negocio, te armamos un sistema a medida: reservas, socios, cobros, caja y lo que necesites.</p>
+      <div class="ctas">
+        <a class="btn alt sm" href="../../sistemas/gimnasio/">Ver demo de gimnasio</a>
+        <a class="btn alt sm" href="../../#sistemas">Ver otros sistemas</a>
+      </div>
+    </div>
+    <div class="caja">
+      <b>También hacemos</b>
+      <ul>
+        <li>Sistemas a medida</li>
+        <li>Citas y reservas</li>
+        <li>Pedidos y delivery</li>
+        <li>CRM con WhatsApp</li>
+        <li>Páginas web y tiendas en línea</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec gut" id="empezar" aria-labelledby="t-emp">
+  <div class="in">
+    <div class="cab">
+      <p class="sobre">Cómo empezar</p>
+      <h2 id="t-emp">Pruébalo una semana en tu propio negocio</h2>
+      <p>Sin compromiso. Si no te sirve, no pasa nada.</p>
+    </div>
+    <ol class="pasos">
+      <li><h3>Me escribes por WhatsApp</h3><p>Me cuentas qué vendes y cómo llevas hoy tus ventas, tu caja y tu inventario.</p></li>
+      <li><h3>Te preparo tu cuenta</h3><p>Instalas la app en tu celular Android y la dejamos lista para tu negocio.</p></li>
+      <li><h3>La usas una semana gratis</h3><p>Vendes, cierras caja y ves tus reportes. Si te ayuda, seguimos; si no, lo dejamos ahí.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="videos sec gut" id="videos" aria-labelledby="t-vid">
+  <div class="in">
+    <div class="cab">
+      <p class="sobre">Míralo en acción</p>
+      <h2 id="t-vid">La app funcionando</h2>
+      <p>Dos videos cortos con la app en un celular real.</p>
+    </div>
+    <div class="vgrid">
+      <figure>
+        <video controls preload="none" playsinline poster="img/video1.webp" aria-label="Video: Vendí todo el día, ¿y cuánto es mío?"><source src="img/video1.mp4" type="video/mp4"></video>
+        <figcaption><b>Vendí todo el día… ¿y cuánto es mío?</b>La ganancia real del día.</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" playsinline poster="img/video2.webp" aria-label="Video: Cerré la caja, ¿y faltan 5 soles?"><source src="img/video2.mp4" type="video/mp4"></video>
+        <figcaption><b>Cerré la caja… ¿y faltan S/ 5?</b>El cierre por turno, con arqueo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec gut" id="detras" aria-labelledby="t-det">
+  <div class="in">
+    <div class="cab">
+      <p class="sobre">Detrás de Tiendix</p>
+      <h2 id="t-det">Hecha con cuidado y en constante mejora</h2>
+    </div>
+    <div class="conf">
+      <div><h3>Tus datos, separados</h3><p>Cada negocio trabaja con su propia cuenta en la nube de Google, con reglas de acceso para que nadie vea lo de otro.</p></div>
+      <div><h3>Probada antes de llegar</h3><p>Más de 3 000 pruebas automáticas revisan la app, y cada versión se prueba en un celular real.</p></div>
+      <div><h3>En mejora continua</h3><p>Ya van 11 versiones entregadas. Siguen en camino la versión para computadora y la facturación electrónica.</p></div>
+    </div>
+
+    <details class="ficha">
+      <summary>Ver la ficha técnica</summary>
+      <div class="cuerpo">
+        <table class="cajetin">
+          <tr><th>Versión</th><td>1.6.0 (diciembre de 2026)</td></tr>
+          <tr><th>Equipos</th><td>Celular Android. Se instala directo, sin Play Store por ahora</td></tr>
+          <tr><th>Cuentas</th><td>Cada negocio con sus personas, cada una con su PIN y permisos</td></tr>
+          <tr><th>Rubros</th><td>Tienda y Farmacia</td></tr>
+          <tr><th>Tecnología</th><td>Flutter, Firebase (Google) y Cloudflare</td></tr>
+          <tr><th>Tamaño</th><td>Unas 107 000 líneas de código y 109 pantallas y estados diseñados</td></tr>
+        </table>
+        <div class="arq">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Diagrama: la app en el celular guarda en Firebase, que separa los datos de cada negocio, y sube las fotos mediante un servicio de Cloudflare que verifica la sesión.">
+            <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2490F"/></marker></defs>
+            <g font-family="Figtree,Arial,sans-serif" font-size="15" fill="#1D2440">
+              <rect x="10" y="95" width="170" height="110" rx="12" fill="#FFF6EC" stroke="#1D2440" stroke-width="2"/>
+              <text x="95" y="130" text-anchor="middle" font-weight="700" font-size="17">App en el celular</text>
+              <text x="95" y="156" text-anchor="middle" fill="#4d5578">Guarda sin señal</text>
+              <text x="95" y="178" text-anchor="middle" fill="#4d5578">y sincroniza sola</text>
+              <rect x="250" y="15" width="200" height="90" rx="12" fill="#FFF6EC" stroke="#1D2440" stroke-width="2"/>
+              <text x="350" y="50" text-anchor="middle" font-weight="700" font-size="17">Firebase</text>
+              <text x="350" y="74" text-anchor="middle" fill="#4d5578">Un espacio por negocio</text>
+              <text x="350" y="94" text-anchor="middle" fill="#4d5578">con reglas de acceso</text>
+              <rect x="250" y="195" width="200" height="90" rx="12" fill="#FFF6EC" stroke="#1D2440" stroke-width="2"/>
+              <text x="350" y="230" text-anchor="middle" font-weight="700" font-size="17">Cloudflare</text>
+              <text x="350" y="254" text-anchor="middle" fill="#4d5578">Verifica la sesión antes</text>
+              <text x="350" y="274" text-anchor="middle" fill="#4d5578">de guardar una foto</text>
+              <rect x="510" y="205" width="120" height="70" rx="12" fill="#FFECD9" stroke="#1D2440" stroke-width="2"/>
+              <text x="570" y="236" text-anchor="middle" font-weight="700" font-size="16">Fotos</text>
+              <text x="570" y="258" text-anchor="middle" fill="#4d5578">y logos</text>
+            </g>
+            <g stroke="#C2490F" stroke-width="2.5" fill="none" marker-end="url(#f)">
+              <path d="M180 130 C215 130 215 60 246 60"/>
+              <path d="M180 170 C215 170 215 240 246 240"/>
+              <path d="M450 240 H506"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="gut" id="preguntas" aria-labelledby="t-faq" style="padding-bottom:96px">
+  <div class="in">
+    <div class="cab">
+      <p class="sobre">Preguntas frecuentes</p>
+      <h2 id="t-faq">Lo que suelen preguntarme</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Necesito internet para vender?</summary><p>No. Para vender y cobrar no hace falta: todo se guarda en tu celular y se sube solo cuando vuelve la señal.</p></details>
+      <details><summary>¿En qué celulares funciona?</summary><p>En celulares Android. Para iPhone todavía no hay versión. La versión para computadora está en camino.</p></details>
+      <details><summary>¿Sirve para mi tipo de negocio?</summary><p>Sí, si tienes una bodega, un minimarket, una tienda o una botica. Si tu negocio es un hotel, un gimnasio u otro rubro, Tiendix todavía no es para ti, pero te armamos un sistema a medida.</p></details>
+      <details><summary>¿Puedo usar una impresora de tickets?</summary><p>Puedes imprimir tickets en papel de 58 u 80 mm o compartirlos en PDF por WhatsApp. Si tienes una impresora, la revisamos juntos en tu prueba.</p></details>
+      <details><summary>¿Y si tengo varios vendedores?</summary><p>Cada persona entra con su PIN. Tú decides qué puede ver y hacer cada una, y desde qué celulares se usa tu cuenta.</p></details>
+      <details><summary>¿Dónde quedan mis datos?</summary><p>En la nube de Google (Firebase), separados de los de otros negocios por reglas de acceso.</p></details>
+      <details><summary>¿Puedo pasar mis productos desde Excel?</summary><p>Puedes importar una factura o lista en Excel o CSV al comprar mercadería, y revisarla antes de guardar.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Lo conversamos por WhatsApp según tu negocio. La prueba de una semana es gratis.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre gut" aria-labelledby="t-fin">
+  <div class="in">
+    <div>
+      <h2 id="t-fin">Que tu negocio esté <em>clarito</em> desde esta semana</h2>
+      <p>Escríbeme y te preparo tu prueba gratis. Te respondo yo, Kevin, desde Cajamarca.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="https://wa.me/51945906676?text=Hola%20Kevin%2C%20quiero%20probar%20Tiendix%20en%20mi%20negocio." target="_blank" rel="noopener">Pedir mi prueba gratis</a>
+      <a class="btn alt" href="../../">Conocer Kuntek</a>
+      <small>WhatsApp 945 906 676</small>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="gut">
   <div class="in">
-    <span>© 2026 Kuntek · Kevin Huamán Gonzales · Cajamarca, Perú</span>
-    <a href="../../">kevin05x.github.io</a>
+    <span>Tiendix, un producto de Kuntek · Cajamarca, Perú. Las capturas usan datos de ejemplo.</span>
+    <a href="../../#trabajos">← Volver al portafolio</a>
   </div>
 </footer>
 </body>
