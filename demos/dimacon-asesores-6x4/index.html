@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>Boceto Dímacon Cajamarca</title>
+<meta name="theme-color" content="#061633">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#061633; --bg2:#0a2150; --blue:#002f81; --orange:#fe6903; --orange-d:#d85500; --ink:#0d1b36; --mut:#51607d;
+  --paper:#f2f5fa; --card:#ffffff; --line:#d9e0ee; --ok:#0f8a5f; --no:#b4412c;
+  --f-head:"Fraunces",Georgia,"Times New Roman",serif; --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.boceto{background:#fff3e8;color:#5a2a00;font-size:.82rem;padding:.5rem 0;text-align:center;border-bottom:1px solid #f6d3b5}
+.boceto .wrap{line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.4rem;background:var(--orange);color:#1b0b00;font-weight:700;text-decoration:none;border:2px solid var(--orange);border-radius:10px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(254,105,3,.35)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.line:hover{border-color:#fff;box-shadow:none}
+.btn.dark{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{padding:.6rem 1rem;font-size:.92rem}
+.btn svg{width:1.1em;height:1.1em;fill:currentColor}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(6,22,51,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+header.top .wrap{display:flex;align-items:center;gap:1.4rem;min-height:68px}
+header.top img.logo{height:46px;width:auto}
+nav.main{display:flex;gap:1.3rem;margin-left:auto;align-items:center}
+nav.main a{color:#cdd8ee;text-decoration:none;font-weight:500;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+nav.main a:hover{color:#fff;border-color:var(--orange)}
+.menu-btn{display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:.5rem .7rem;cursor:pointer}
+
+/* hero */
+.hero{position:relative;background:var(--bg);color:#fff;overflow:hidden;padding:clamp(2.4rem,5vw,4.4rem) 0 clamp(3rem,6vw,5rem)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
+.hero::after{content:"";position:absolute;right:-12%;top:-30%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(0,47,129,.85),transparent);pointer-events:none}
+.hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(1.6rem,4vw,3.6rem);align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.9rem);color:#fff}
+.hero h1 em{font-style:italic;color:var(--orange);font-weight:500}
+.hero .sub{margin-top:1.1rem;color:#b9c7e4;font-size:1.1rem;max-width:46ch}
+.hero .cta{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .proof{margin-top:1.8rem;display:flex;gap:1.6rem;flex-wrap:wrap;color:#9db0d6;font-size:.92rem}
+.hero .proof b{display:block;color:#fff;font-family:var(--f-head);font-size:1.5rem;font-weight:700;line-height:1}
+.hero svg.chart{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;opacity:.55;z-index:0}
+.hero svg.chart path.l{fill:none;stroke:var(--orange);stroke-width:2.4;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.2s .3s ease-out forwards}
+.hero svg.chart path.a{fill:url(#g);opacity:0;animation:fade 1.4s 2.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+
+/* calculator */
+.calc{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(1.1rem,2.4vw,1.6rem);box-shadow:0 30px 70px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1)}
+.calc h2{font-size:1.35rem}
+.calc .hint{color:var(--mut);font-size:.9rem;margin-top:.25rem}
+.calc fieldset{border:0;padding:0;margin:1rem 0 0}
+.calc legend,.calc label.t{font-weight:600;font-size:.9rem;margin-bottom:.4rem;display:block;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:.6rem .5rem;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500;font-size:.93rem;transition:all .15s;background:#fff}
+.seg input:checked+label{border-color:var(--blue);background:var(--blue);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--orange);outline-offset:2px}
+.money{display:flex;align-items:center;gap:.6rem}
+.money .num{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 .8rem;background:#fff;flex:0 0 150px}
+.money .num span{color:var(--mut);font-weight:600}
+.money input[type=number]{width:100%;border:0;background:transparent;padding:.65rem .4rem;font-weight:700;font-size:1.15rem;outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.money input[type=number]::-webkit-outer-spin-button,.money input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.money .num:focus-within{border-color:var(--orange)}
+input[type=range]{flex:1;accent-color:var(--orange);height:28px;min-width:0}
+.ruler{margin-top:.9rem;position:relative;height:46px}
+.ruler .zones{display:flex;height:12px;border-radius:8px;overflow:hidden;position:absolute;left:0;right:0;top:20px}
+.ruler .zones i{display:block;height:100%}
+.z1{width:27.4%;background:#7fb7ff}.z2{width:22.3%;background:#3d7bd9}.z3{width:37.9%;background:#12409b}.z4{width:12.4%;background:#06163a}
+.ruler .pin{position:absolute;top:0;width:0;transition:left .35s cubic-bezier(.3,1.4,.5,1)}
+.ruler .pin::before{content:"";position:absolute;left:-9px;top:0;width:18px;height:18px;background:var(--orange);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(254,105,3,.5)}
+.ruler .pin::after{content:"";position:absolute;left:-1px;top:18px;width:2px;height:16px;background:var(--orange)}
+.ruler .names{position:absolute;left:0;right:0;top:34px;display:flex;font-size:.68rem;color:var(--mut);font-weight:600}
+.ruler .names span{display:block;text-align:center;overflow:hidden;white-space:nowrap}
+.ruler .names span:nth-child(1){width:27.4%}.ruler .names span:nth-child(2){width:22.3%}.ruler .names span:nth-child(3){width:37.9%}.ruler .names span:nth-child(4){width:12.4%}
+.res{margin-top:1rem;border-radius:14px;background:var(--paper);padding:1rem 1.1rem;border:1px solid var(--line)}
+.res .reg{font-family:var(--f-head);font-size:1.7rem;font-weight:700;color:var(--blue);line-height:1.1}
+.res .pay{margin-top:.5rem;display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.res .pay b{font-family:var(--f-head);font-size:2rem;color:var(--orange-d);font-variant-numeric:tabular-nums;line-height:1}
+.res .pay span{color:var(--mut);font-size:.9rem}
+.res ul{margin:.7rem 0 0;padding:0;list-style:none;display:grid;gap:.35rem;font-size:.9rem}
+.res li{display:flex;gap:.5rem;align-items:flex-start}
+.res li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;margin-top:.5em;background:var(--ok)}
+.res li.no::before{background:var(--no)}
+.res li.no{color:#6b7790}
+.calc .fine{font-size:.78rem;color:var(--mut);margin-top:.8rem}
+.calc .btn{width:100%;margin-top:.9rem}
+
+/* sections */
+section.s{padding:clamp(3rem,6vw,5.2rem) 0}
+.s.dark{background:var(--bg);color:#fff}
+.s.dark .lead{color:#b9c7e4}
+.lead{color:var(--mut);font-size:1.06rem;max-width:56ch;margin-top:.9rem}
+.sec-head{margin-bottom:2rem}
+
+/* services */
+.serv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.serv .intro{position:sticky;top:96px}
+.rows{border-top:2px solid var(--ink)}
+.rows details{border-bottom:1px solid var(--line);background:transparent}
+.rows summary{list-style:none;cursor:pointer;padding:1.1rem .2rem;display:flex;align-items:center;gap:1rem;font-family:var(--f-head);font-weight:600;font-size:1.28rem}
+.rows summary::-webkit-details-marker{display:none}
+.rows summary::after{content:"+";margin-left:auto;font-family:var(--f-body);font-weight:400;font-size:1.6rem;color:var(--orange-d);transition:transform .2s}
+.rows details[open] summary::after{transform:rotate(45deg)}
+.rows summary:hover{color:var(--blue)}
+.rows .body{padding:0 .2rem 1.2rem;color:var(--mut);display:grid;gap:.8rem;max-width:58ch}
+.rows .body a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:2px solid var(--orange);width:max-content}
+
+/* calendario */
+.cal .digits{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.4rem 0 1.6rem}
+.cal .digits button{width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-family:var(--f-head);font-size:1.25rem;font-weight:700;cursor:pointer;transition:all .15s}
+.cal .digits button:hover{border-color:var(--orange)}
+.cal .digits button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#1b0b00}
+.cal .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.mcard{background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem}
+.mcard h3{font-size:1.15rem;text-transform:capitalize;margin-bottom:.8rem;color:#fff}
+.mcard .row{display:flex;align-items:center;gap:.9rem;padding:.55rem 0;border-top:1px dashed rgba(255,255,255,.14)}
+.mcard .day{font-family:var(--f-head);font-weight:700;font-size:1.9rem;line-height:1;color:var(--orange);min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.mcard .lab{font-size:.9rem;color:#cdd8ee;line-height:1.3}
+.mcard .lab small{display:block;color:#8ea2cc;font-size:.78rem}
+.cal .note{margin-top:1.2rem;color:#9db0d6;font-size:.88rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+
+/* constituir */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:2rem;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:22px;height:3px;background:linear-gradient(90deg,var(--orange) var(--p,0%),var(--line) var(--p,0%));transition:--p .6s}
+.step{position:relative;text-align:center;padding:0 .8rem;cursor:pointer;background:none;border:0}
+.step .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto .8rem;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:1.1rem;position:relative;z-index:1;transition:all .25s}
+.step.on .dot{border-color:var(--orange);background:var(--orange);color:#1b0b00;transform:scale(1.1)}
+.step.done .dot{border-color:var(--blue);background:var(--blue);color:#fff}
+.step h3{font-size:1.05rem}
+.step-detail{margin-top:1.8rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.step-detail p{max-width:60ch;color:var(--mut)}
+.step-detail b{color:var(--ink)}
+
+/* placeholders */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.8rem}
+.ph{border:2px dashed #9fb0d3;border-radius:16px;padding:1.6rem;background:rgba(255,255,255,.55)}
+.ph h3{font-size:1.3rem;margin-bottom:.5rem}
+.ph p{color:var(--mut)}
+.ph .tag{display:inline-block;margin-top:.9rem;font-size:.8rem;font-weight:700;color:#8a4300;background:#ffe8d1;border-radius:999px;padding:.25rem .7rem}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+.pgrid i{display:block;aspect-ratio:1;border-radius:50%;background:#e1e8f5;position:relative}
+.pgrid i::after{content:"";position:absolute;left:30%;top:22%;width:40%;height:34%;border-radius:50%;background:#b9c7e4}
+.pgrid i::before{content:"";position:absolute;left:18%;right:18%;bottom:12%;height:30%;border-radius:40% 40% 10% 10%;background:#b9c7e4}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.contact dl{margin:1.6rem 0 0;display:grid;gap:1rem}
+.contact dt{font-size:.82rem;color:#9db0d6;font-weight:600}
+.contact dd{margin:0;font-size:1.1rem;font-weight:500}
+.form{background:#fff;color:var(--ink);border-radius:18px;padding:1.4rem;display:grid;gap:.9rem}
+.form h3{font-size:1.4rem}
+.form label{font-weight:600;font-size:.9rem;display:grid;gap:.35rem}
+.form input,.form select,.form textarea{border:1.5px solid var(--line);border-radius:10px;padding:.7rem .8rem;background:#fff;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--orange)}
+.form .fine{font-size:.8rem;color:var(--mut)}
+footer{background:#030c1f;color:#8ea2cc;padding:1.6rem 0;font-size:.85rem}
+footer .wrap{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+@media (max-width:980px){
+  .hero .grid,.serv,.contact{grid-template-columns:minmax(0,1fr)}
+  .serv .intro{position:static}
+  .cal .months{grid-template-columns:minmax(0,1fr)}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:flex-start;padding:1rem 18px 1.3rem;gap:.9rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  nav.main.open{display:flex}
+  .menu-btn{display:block}
+  header.top .btn.sm{display:none}
+}
+@media (max-width:640px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .steps::before{display:none}
+  .step{display:flex;align-items:center;gap:.9rem;text-align:left;padding:.3rem 0}
+  .step .dot{margin:0;flex:0 0 46px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .money{flex-wrap:wrap}
+  .money .num{flex:1 1 100%}
+  .hero svg.chart{height:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero svg.chart path.l{stroke-dashoffset:0}
+  .hero svg.chart path.a{opacity:1}
+}
+</style></head>
+<body>
+<div class="boceto"><div class="wrap">Boceto de propuesta preparado por <b>Kevin Huamán</b> para <b>Dímacon Asesores Empresariales</b> · Las <b>cifras tributarias y las fechas son referenciales y de ejemplo</b>; el equipo, los testimonios y las fotos se completan con ustedes</div></div>
+
+<header class="top"><div class="wrap">
+  <a href="#inicio" aria-label="Dímacon, inicio"><img class="logo" alt="Dímacon Asesores Empresariales" src="data:image/webp;base64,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" width="119" height="46"></a>
+  <button class="menu-btn" id="mbtn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav class="main" id="nav" aria-label="Principal">
+    <a href="#calculadora">Mi régimen</a><a href="#servicios">Servicios</a><a href="#vencimientos">Vencimientos</a><a href="#empresa">Crear empresa</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn sm" data-wa="Hola, quisiera una consulta gratuita con Dímacon." href="#">Consulta gratuita</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero">
+  <svg class="chart" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fe6903" stop-opacity=".35"/><stop offset="1" stop-color="#fe6903" stop-opacity="0"/></linearGradient></defs><path class="a" d="M0 130 L100 118 L200 124 L300 100 L400 108 L500 82 L600 90 L700 62 L800 70 L900 40 L1000 48 L1100 20 L1200 26 L1200 150 L0 150Z"/><path class="l" d="M0 130 L100 118 L200 124 L300 100 L400 108 L500 82 L600 90 L700 62 L800 70 L900 40 L1000 48 L1100 20 L1200 26"/></svg>
+  <div class="wrap grid">
+    <div>
+      <h1>¿Qué régimen tributario le conviene a su <em>negocio</em>?</h1>
+      <p class="sub">Asesoría contable, tributaria y laboral en Cajamarca para MiPyMEs. Responda tres datos y vea su caso antes de hablar con un contador.</p>
+      <div class="cta">
+        <a class="btn" href="#calculadora">Calcular mi régimen</a>
+        <a class="btn line" data-wa="Hola, quisiera una consulta gratuita con Dímacon." href="#">Consulta gratuita</a>
+      </div>
+      <div class="proof">
+        <div><b>+5 años</b>de experiencia</div>
+        <div><b>6</b>servicios para su empresa</div>
+        <div><b>Cajamarca</b>Jr. Perea 487</div>
+      </div>
+    </div>
+
+    <div class="calc" id="calculadora" role="region" aria-labelledby="ct">
+      <h2 id="ct">Calculadora de régimen</h2>
+      <p class="hint">Cifras referenciales. Dímacon confirma su caso con usted.</p>
+      <fieldset><legend>¿Qué es su negocio?</legend>
+        <div class="seg"><input type="radio" name="pj" id="pj1" value="n" checked><label for="pj1">Persona natural</label><input type="radio" name="pj" id="pj2" value="j"><label for="pj2">Empresa (SAC, SRL, EIRL)</label></div>
+      </fieldset>
+      <fieldset><legend>¿Sus clientes le piden factura?</legend>
+        <div class="seg"><input type="radio" name="fa" id="fa1" value="n" checked><label for="fa1">Solo boleta</label><input type="radio" name="fa" id="fa2" value="s"><label for="fa2">Sí, factura</label></div>
+      </fieldset>
+      <fieldset><legend>Ventas de un mes típico</legend>
+        <div class="money"><div class="num"><span>S/</span><input id="ventas" type="number" inputmode="numeric" min="0" max="3000000" value="6000" aria-label="Ventas mensuales en soles"></div><input id="rng" type="range" min="0" max="1000" value="0" aria-label="Deslice para elegir las ventas mensuales"></div>
+        <div class="ruler" aria-hidden="true"><div class="zones"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i></div><div class="pin" id="pin"></div><div class="names"><span>Nuevo RUS</span><span>Especial</span><span>MYPE</span><span>General</span></div></div>
+      </fieldset>
+      <div class="res" aria-live="polite">
+        <div class="reg" id="rReg">—</div>
+        <div class="pay"><b id="rPay">—</b><span id="rPayT"></span></div>
+        <ul id="rList"></ul>
+      </div>
+      <p class="fine">Valores de ejemplo con UIT 2026 de S/ 5,500. El IGV (18%) y su renta anual dependen de sus compras y utilidades.</p>
+      <a class="btn" id="rWa" href="#">Que Dímacon revise mi caso</a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="servicios"><div class="wrap serv">
+  <div class="intro"><h2>Todo lo que su empresa necesita ordenar</h2><p class="lead">Contabilidad, impuestos, planillas y finanzas con un equipo en Cajamarca que le responde por WhatsApp.</p><a class="btn dark" style="margin-top:1.4rem" data-wa="Hola, quisiera conocer los servicios de Dímacon." href="#">Hablar por WhatsApp</a></div>
+  <div class="rows">
+    <details open><summary>Outsourcing contable</summary><div class="body"><p>Su contabilidad al día, con libros, balances y estados financieros bajo NIIF y NIC, sin que usted tenga que armar un área contable.</p><a data-wa="Hola, me interesa el outsourcing contable para mi empresa." href="#">Consultar este servicio</a></div></details>
+    <details><summary>Constitución de empresas</summary><div class="body"><p>Acompañamiento en todo el proceso, desde la reserva de nombre hasta obtener el RUC.</p><a data-wa="Hola, quisiera constituir una empresa. ¿Cómo empezamos?" href="#">Consultar este servicio</a></div></details>
+    <details><summary>Asesoría laboral</summary><div class="body"><p>Planillas y obligaciones con sus trabajadores en orden, para evitar multas y reclamos.</p><a data-wa="Hola, necesito asesoría laboral y de planillas." href="#">Consultar este servicio</a></div></details>
+    <details><summary>Asesoría contable</summary><div class="body"><p>Registros y reportes claros para que usted sepa cómo va su negocio cada mes.</p><a data-wa="Hola, necesito asesoría contable para mi negocio." href="#">Consultar este servicio</a></div></details>
+    <details><summary>Asesoría tributaria</summary><div class="body"><p>Declaraciones, régimen adecuado y trato con SUNAT sin sorpresas.</p><a data-wa="Hola, necesito asesoría tributaria (SUNAT)." href="#">Consultar este servicio</a></div></details>
+    <details><summary>Asesoría financiera y auditoría</summary><div class="body"><p>Análisis de sus cifras para decidir con respaldo: crédito, inversión o crecimiento.</p><a data-wa="Hola, me interesa asesoría financiera o auditoría." href="#">Consultar este servicio</a></div></details>
+  </div>
+</div></section>
+
+<section class="s dark cal" id="vencimientos"><div class="wrap">
+  <h2>Sus fechas con SUNAT, sin olvidos</h2>
+  <p class="lead">Elija el último dígito de su RUC y vea sus próximas declaraciones. Dímacon se las recuerda por WhatsApp antes del vencimiento.</p>
+  <div class="digits" role="group" aria-label="Último dígito del RUC" id="digits"></div>
+  <div class="months" id="months"></div>
+  <div class="note"><span>Fechas de ejemplo: el cronograma oficial lo publica SUNAT cada año.</span><a class="btn sm" id="calWa" href="#">Quiero mis recordatorios</a></div>
+</div></section>
+
+<section class="s" id="empresa"><div class="wrap">
+  <h2>Crear su empresa, paso a paso</h2>
+  <p class="lead">Toque cada paso para ver qué se hace. Dímacon lo acompaña desde la reserva de nombre hasta el RUC.</p>
+  <div class="steps" id="steps">
+    <button class="step on" data-i="0"><span class="dot">1</span><h3>Reserva de nombre</h3></button>
+    <button class="step" data-i="1"><span class="dot">2</span><h3>Minuta y escritura</h3></button>
+    <button class="step" data-i="2"><span class="dot">3</span><h3>Registros Públicos</h3></button>
+    <button class="step" data-i="3"><span class="dot">4</span><h3>RUC y régimen</h3></button>
+  </div>
+  <div class="step-detail"><p id="stepTxt"></p><a class="btn dark" id="stepWa" href="#">Empezar con Dímacon</a></div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <h2>Quiénes están detrás de su contabilidad</h2>
+  <div class="two">
+    <div class="ph"><h3>Equipo Dímacon</h3><p>Aquí va la foto de cada contador, con su nombre, colegiatura y especialidad. Los clientes eligen a quien ven.</p><div class="pgrid" aria-hidden="true"><i></i><i></i><i></i></div><span class="tag">Se completa con sus fotos reales</span></div>
+    <div class="ph"><h3>Lo que dicen sus clientes</h3><p>Aquí van testimonios reales, con nombre del negocio y permiso del cliente. Sin estrellas inventadas.</p><span class="tag">Se completa con testimonios reales</span></div>
+  </div>
+</div></section>
+
+<section class="s dark" id="contacto"><div class="wrap contact">
+  <div><h2>Su primera consulta es gratuita</h2><p class="lead">Cuéntenos en qué está su negocio y un contador le responde por WhatsApp.</p>
+    <dl><div><dt>Dirección</dt><dd>Jr. Perea 487, Cajamarca</dd></div><div><dt>WhatsApp</dt><dd>+51 951 055 184</dd></div></dl>
+  </div>
+  <form class="form" id="frm" novalidate>
+    <h3>Escríbanos por WhatsApp</h3>
+    <label>Su nombre<input id="fn" autocomplete="name" placeholder="Ej. Carmen Quispe"></label>
+    <label>¿Qué necesita?<select id="fs"><option>Elegir mi régimen tributario</option><option>Outsourcing contable</option><option>Constituir una empresa</option><option>Planillas y asesoría laboral</option><option>Declaraciones a SUNAT</option><option>Asesoría financiera o auditoría</option></select></label>
+    <label>Cuéntenos un poco más (opcional)<textarea id="fm" rows="3" placeholder="Ej. Tengo una tienda y quiero empezar a dar factura"></textarea></label>
+    <button class="btn" type="submit">Abrir WhatsApp con mi mensaje</button>
+    <p class="fine">Este formulario no guarda sus datos: arma el mensaje y lo abre en su WhatsApp.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Dímacon Asesores Empresariales · Jr. Perea 487, Cajamarca</span><span>Boceto de propuesta preparado por Kevin Huamán</span></div></footer>
+
+<a class="fab" data-wa="Hola, quisiera una consulta gratuita con Dímacon." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h22a2.5 2.5 0 0 1 2.5 2.5v14A2.5 2.5 0 0 1 27 23H14.5L8 29v-6H5a2.500 2.500 0 0 1-2.500-2.500v-14A2.500 2.500 0 0 1 5 4z"/></svg></a>
+
+<script>
+const PHONE="51951055184";
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+const $=id=>document.getElementById(id);
+const S=n=>"S/ "+Math.round(n).toLocaleString("es-PE");
+
+/* menu móvil */
+const mb=$("mbtn"),nv=$("nav");
+mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+nv.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nv.classList.remove("open");mb.setAttribute("aria-expanded",false)}));
+
+/* calculadora */
+const UIT=5500, LIM_NRUS=8000, LIM_RER=525000/12, LIM_RMT=1700*UIT/12, MIN=1000, MAX=2000000;
+const posOf=v=>Math.min(1,Math.max(0,Math.log(Math.max(v,MIN)/MIN)/Math.log(MAX/MIN)));
+const ventas=$("ventas"),rng=$("rng");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let shown=0,raf=0;
+function tween(to){cancelAnimationFrame(raf);if(reduce){shown=to;$("rPay").textContent=S(to);return}const from=shown,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;$("rPay").textContent=S(shown);if(k<1)raf=requestAnimationFrame(f)})(t0)}
+function calc(){
+  const v=Math.max(0,+ventas.value||0), pj=document.querySelector("[name=pj]:checked").value, fa=document.querySelector("[name=fa]:checked").value;
+  const anual=v*12;
+  const nrusOk=pj==="n"&&fa==="n"&&v<=LIM_NRUS, rerOk=v<=LIM_RER, rmtOk=v<=LIM_RMT;
+  let reg,pay,payT,notes=[];
+  if(nrusOk){reg="Nuevo RUS";pay=v<=5000?20:50;payT="de cuota fija al mes";
+    notes.push([1,"Cuota fija, sin declaración mensual de renta."]);notes.push([1,"Solo puede emitir boletas, no facturas."]);}
+  else if(rerOk){reg="Régimen Especial (RER)";pay=v*0.015;payT="de renta al mes (1.5% de sus ventas)";
+    notes.push([1,"Puede emitir facturas y boletas."]);notes.push([1,"Más IGV (18%) según sus compras."]);}
+  else if(rmtOk){reg="Régimen MYPE Tributario";pay=anual<=300*UIT?v*0.01:v*0.015;payT="de renta al mes (pago a cuenta estimado)";
+    notes.push([1,"Renta anual de 10% sobre sus primeras 15 UIT de utilidad."]);notes.push([1,"Más IGV (18%) según sus compras."]);}
+  else{reg="Régimen General";pay=v*0.015;payT="de renta al mes (pago a cuenta estimado)";
+    notes.push([1,"Sin tope de ingresos, con contabilidad completa."]);notes.push([1,"Más IGV (18%) según sus compras."]);}
+  if(!nrusOk){ if(pj==="j")notes.push([0,"El Nuevo RUS es solo para personas naturales."]); else if(fa==="s")notes.push([0,"Con factura no puede estar en el Nuevo RUS."]); else if(v>LIM_NRUS)notes.push([0,"Pasa del tope de S/ 8,000 al mes del Nuevo RUS."]);}
+  if(!rerOk&&reg!=="Régimen MYPE Tributario"&&rmtOk===false){}
+  if(!rerOk&&rmtOk)notes.push([0,"Pasa del tope anual de S/ 525,000 del Régimen Especial."]);
+  if(!rmtOk)notes.push([0,"Pasa de 1,700 UIT al año: corresponde el Régimen General."]);
+  $("rReg").textContent=reg;$("rPayT").textContent=payT;tween(pay);
+  $("rList").innerHTML=notes.map(n=>'<li class="'+(n[0]?"":"no")+'">'+n[1]+'</li>').join("");
+  $("pin").style.left=(posOf(v)*100)+"%";
+  $("rWa").href=wa("Hola, usé la calculadora de Dímacon. Mi negocio es "+(pj==="n"?"persona natural":"una empresa")+", vendo unos "+S(v)+" al mes y "+(fa==="s"?"mis clientes piden factura":"vendo con boleta")+". Me salió "+reg+". ¿Me ayudan a confirmarlo?");
+  $("rWa").target="_blank";$("rWa").rel="noopener";
+}
+rng.oninput=()=>{const v=Math.round(MIN*Math.pow(MAX/MIN,rng.value/1000)/100)*100;ventas.value=v;calc()};
+ventas.oninput=()=>{rng.value=Math.round(posOf(+ventas.value||0)*1000);calc()};
+document.querySelectorAll("[name=pj],[name=fa]").forEach(i=>i.onchange=calc);
+rng.value=Math.round(posOf(+ventas.value)*1000);calc();
+
+/* vencimientos (fechas de ejemplo) */
+const dg=$("digits"),mo=$("months");
+let dig=0;
+const MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+for(let i=0;i<10;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-pressed",i===dig);b.setAttribute("aria-label","Último dígito "+i);b.onclick=()=>{dig=i;[...dg.children].forEach((c,j)=>c.setAttribute("aria-pressed",j===i));draw()};dg.appendChild(b)}
+function draw(){
+  const now=new Date();let h="";
+  for(let k=1;k<=3;k++){const d=new Date(now.getFullYear(),now.getMonth()+k,1);
+    const dia=12+dig; /* ejemplo: 12 a 21 */
+    h+='<div class="mcard"><h3>'+MN[d.getMonth()]+" "+d.getFullYear()+'</h3><div class="row"><div class="day">'+dia+'</div><div class="lab">IGV y renta mensual<small>Declaración y pago (ejemplo)</small></div></div><div class="row"><div class="day">'+(dia+1)+'</div><div class="lab">Planilla electrónica<small>Planilla de sus trabajadores (ejemplo)</small></div></div></div>';}
+  mo.innerHTML=h;
+  $("calWa").href=wa("Hola, mi RUC termina en "+dig+". Quiero que Dímacon me recuerde mis fechas de declaración por WhatsApp.");$("calWa").target="_blank";$("calWa").rel="noopener";
+}
+draw();
+
+/* pasos */
+const STEPS=[
+ ["<b>Reserva de nombre.</b> Se verifica que el nombre de su empresa esté libre y se reserva para usted antes de seguir."],
+ ["<b>Minuta y escritura pública.</b> Se redacta el acuerdo entre los socios y se formaliza ante notario."],
+ ["<b>Registros Públicos.</b> Se inscribe la empresa para que exista legalmente."],
+ ["<b>RUC y régimen.</b> Se obtiene el RUC y se elige el régimen tributario que mejor le conviene, con la calculadora de arriba como punto de partida."]
+];
+const st=$("steps");
+function pick(i){[...st.children].forEach((c,j)=>{c.classList.toggle("on",j===i);c.classList.toggle("done",j<i)});$("stepTxt").innerHTML=STEPS[i][0];st.style.setProperty("--p",(i/3*100)+"%");$("stepWa").href=wa("Hola, quiero crear mi empresa y estoy en el paso "+(i+1)+". ¿Me ayudan?");$("stepWa").target="_blank";$("stepWa").rel="noopener"}
+[...st.children].forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+
+/* formulario */
+$("frm").onsubmit=e=>{e.preventDefault();const n=$("fn").value.trim(),s=$("fs").value,m=$("fm").value.trim();
+  window.open(wa("Hola, soy "+(n||"un cliente interesado")+". Necesito: "+s+"."+(m?" "+m:"")),"_blank","noopener")};
+</script>
+</body></html>
